@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { MONTHS, START_CASH, STEP, channels, industries, events, upgrades, freshRun, budgetLimit, buyUpgrade, launch, type Run } from "@/lib/marketing-tycoon";
 import styles from "./marketing-tycoon.module.css";
 
@@ -85,13 +85,13 @@ export default function MarketingTycoon({logos}:{logos:Logo[]}){
             <div className={styles.channels}>{channels.map((channel,i)=>{
               const logo=logos.find(item=>item.name===channel.logo);
               const max=Math.max(0,allocation[i]+remaining);
-              return <div className={styles.channel} key={channel.name}><div className={styles.channelHead}><span className={styles.channelIcon} style={{color:channel.color}}>{logo?<img src={logo.logo} alt="" width={21} height={21}/>:channel.icon}</span><div><strong>{channel.name}</strong><small>{channel.detail}</small></div><b>{money(allocation[i])}</b></div><div className={styles.allocation}><button type="button" aria-label={"Decrease "+channel.name+" budget"} disabled={!running||allocation[i]===0} onClick={()=>adjust(i,allocation[i]-STEP)}>−</button><input type="range" min={0} max={Math.max(STEP,max)} step={STEP} value={allocation[i]} disabled={!running||max===0} onChange={e=>adjust(i,Number(e.target.value))} aria-label={channel.name+" budget"}/><button type="button" aria-label={"Increase "+channel.name+" budget"} disabled={!running||remaining<STEP} onClick={()=>adjust(i,allocation[i]+STEP)}>+</button></div></div>;
+              return <div className={styles.channel} key={channel.name}><div className={styles.channelHead}><span className={styles.channelIcon} style={{color:channel.color}}>{logo?<img src={logo.logo} alt="" width={21} height={21}/>:channel.icon}</span><div><strong>{channel.name}</strong><small>{channel.detail} · {business.fit[i]>=1.2?"Strong fit":business.fit[i]<1?"Lower fit":"Good fit"}</small></div><b>{money(allocation[i])}</b></div><div className={styles.allocation}><button type="button" aria-label={"Decrease "+channel.name+" budget"} disabled={!running||allocation[i]===0} onClick={()=>adjust(i,allocation[i]-STEP)}>−</button><input type="range" min={0} max={Math.max(STEP,max)} step={STEP} value={allocation[i]} disabled={!running||max===0} onChange={e=>adjust(i,Number(e.target.value))} aria-label={channel.name+" budget"}/><button type="button" aria-label={"Increase "+channel.name+" budget"} disabled={!running||remaining<STEP} onClick={()=>adjust(i,allocation[i]+STEP)}>+</button></div></div>;
             })}</div>
             <button type="button" className={styles.clear} disabled={!running||!spend} onClick={()=>setAllocation(blank())}>↺ Clear allocations</button>
           </aside>
-          <main className={styles.center}>
+          <div className={styles.center}>
             <div className={styles.panelTitle}><span>02</span><strong>Your business</strong><small>SIMULATION</small></div>
-            <div className={styles.business} style={{"--shop-color":business.color} as React.CSSProperties}>
+            <div className={styles.business} style={{"--shop-color":business.color} as CSSProperties}>
               <div className={styles.shopCopy}><span>YOUR VIRTUAL BRAND</span><strong>{business.brand}</strong><small>{business.name} · {money(business.value)} average order</small><div className={styles.shopLevel}>✦ {run.profit>=business.target?"TYCOON":run.sales>=100?"GROWING BRAND":run.sales>=25?"LOCAL FAVORITE":"STARTUP"}</div></div>
               <div className={styles.shopArt} aria-hidden="true"><svg viewBox="0 0 240 145"><ellipse cx="120" cy="128" rx="105" ry="12" fill="#182a2566"/><path d="M50 55H190V124H50Z" fill="#fff5db"/><path d="M50 55H190L207 75H33Z" fill="#f5c66f"/>{[36,70,104,138,172].map((x,i)=><path key={x} d={"M"+x+" 75h32v10q-16 14-32 0Z"} fill={i%2?"#f6efdb":"#47624c"}/>)}<rect x="96" y="88" width="48" height="36" rx="2" fill="#3c6154"/><path d="M119 88v36" stroke="#c9e8d7"/><rect x="58" y="91" width="29" height="23" rx="2" fill="#7daaa0"/><rect x="153" y="91" width="29" height="23" rx="2" fill="#7daaa0"/><rect x="74" y="25" width="92" height="28" rx="5" fill="#233b32"/><text x="120" y="45" fontSize="17" fontWeight="bold" textAnchor="middle" fill="#d9fa8a">{business.icon} SHOP</text><path d="M24 124v-15m192 15v-15" stroke="#594b38" strokeWidth="5"/><circle cx="24" cy="102" r="13" fill="#7ca966"/><circle cx="216" cy="102" r="13" fill="#7ca966"/></svg>{run.sales>0&&<div className={styles.customers}>{Array.from({length:Math.min(8,Math.ceil(run.sales/12))},(_,i)=><i key={i} style={{animationDelay:i*.12+"s"}}>●</i>)}</div>}</div>
             </div>
@@ -101,7 +101,7 @@ export default function MarketingTycoon({logos}:{logos:Logo[]}){
             <div className={styles.goal}><div><span>TYCOON TARGET · NET PROFIT</span><b>{Math.round(progress)}%</b></div><div className={styles.goalMeter}><i style={{width:progress+"%"}}/></div><small>{money(run.profit)} / {money(business.target)}</small></div>
             {phase==="ready"&&<div className={styles.overlay}><div><span>MISSION / GROW YOUR BRAND</span><strong>Ready to build<br/>your empire?</strong><p>Choose a business above. Start with {money(START_CASH)} and reinvest profits across six months.</p><button type="button" className={styles.primary} onClick={start}>▶ START BUSINESS</button><small>NO REAL MONEY · PLAY AT YOUR OWN PACE</small></div></div>}
             {phase==="finished"&&<div className={styles.overlay}><div><span>{run.profit>=business.target?"✦ TYCOON ACHIEVED":"CAMPAIGN COMPLETE"}</span><strong>{run.profit>=business.target?"You built an empire.":"Your next move awaits."}</strong><p>{money(run.profit)} net profit · {number(run.sales)} customers · {money(run.revenue)} revenue. {run.profit>=business.target?"You hit the target!":"Try a different channel mix to reach your target."}</p><button type="button" className={styles.primary} onClick={start}>↻ PLAY AGAIN</button><small>PERSONAL BEST {money(Math.max(best??run.profit,run.profit))}</small></div></div>}
-          </main>
+          </div>
           <aside className={styles.control}>
             <div className={styles.panelTitle}><span>03</span><strong>Growth upgrades</strong></div>
             <p>Invest in permanent improvements.</p>
