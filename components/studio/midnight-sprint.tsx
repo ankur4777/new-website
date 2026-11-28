@@ -98,6 +98,7 @@ export default function MidnightSprint() {
       else if (board.current?.requestFullscreen) await board.current.requestFullscreen();
       else setAnnouncement("Fullscreen is not supported in this browser.");
     } catch { setAnnouncement("Fullscreen is not available right now."); }
+    board.current?.focus({ preventScroll: true });
   };
 
   const draw = useCallback(() => {
