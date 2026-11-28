@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import ServerDefender from "./server-defender";
+import DevelopmentRoadmap from "./development-roadmap";
 import WebsiteShowcase, { TechnologyStack } from "./web-showcase";
 import {
   ArrowUpRight,
@@ -342,61 +343,7 @@ export default function WebDevelopmentPage() {
           </div>
         </div>
       </section>
-      <section className={`${styles.section} ${styles.process}`}>
-        <div className={styles.container}>
-          <div className={styles.heading}>
-            <div>
-              <span className={styles.eyebrow}>
-                FROM THE FIRST CONVERSATION
-              </span>
-              <h2>
-                Clear steps.
-                <br />
-                <em>A shared direction.</em>
-              </h2>
-            </div>
-            <p>
-              You’re part of the process, with space to review the work before
-              it moves forward.
-            </p>
-          </div>
-          <div className={styles.processGrid}>
-            {[
-              {
-                title: "Discover & define",
-                copy: "We understand your audience, content, priorities and the features your website needs.",
-              },
-              {
-                title: "Design & refine",
-                copy: "We shape the page structure and visual direction, then refine it with your feedback.",
-              },
-              {
-                title: "Develop & test",
-                copy: "We build the approved experience and check key pages, devices and interactions.",
-              },
-              {
-                title: "Launch & hand over",
-                copy: "We prepare your website for launch and walk you through the agreed editing tools.",
-              },
-            ].map((step, index) => (
-              <article key={step.title}>
-                <span className={styles.stepDot} aria-hidden="true" />
-                <small>
-                  {index === 0
-                    ? "DISCOVERY"
-                    : index === 1
-                      ? "DESIGN"
-                      : index === 2
-                        ? "DEVELOPMENT"
-                        : "DELIVERY"}
-                </small>
-                <h3>{step.title}</h3>
-                <p>{step.copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <DevelopmentRoadmap />
       <section className={`${styles.section} ${styles.handover}`}>
         <div className={`${styles.container} ${styles.handoverGrid}`}>
           <div>
