@@ -162,7 +162,7 @@ export default function Webcraft() {
           <div className={styles.stat}><small>LEVEL</small><strong>{String(level + 1).padStart(2,"0")}<span> / 05</span></strong></div>
           <div className={styles.stat}><small>POINTS</small><strong>{phase === "ready" ? "0000" : String(score).padStart(4,"0")}</strong></div>
           <div className={styles.stat}><small>BEST</small><strong>{String(best).padStart(4,"0")}</strong></div>
-          <div className={styles.timer} data-urgent={running && seconds <= 10}><small>TIME LEFT</small><strong>00:{String(seconds).padStart(2,"0").replace(/^60$/,"60")}</strong></div>
+          <div className={styles.timer} data-urgent={running && seconds <= 10}><small>TIME LEFT</small><strong>{String(Math.floor(seconds/60)).padStart(2,"0")}:{String(seconds%60).padStart(2,"0")}</strong></div>
         </div>
         <div className={styles.progress} role="progressbar" aria-label="Time remaining" aria-valuemin={0} aria-valuemax={60} aria-valuenow={seconds}><i style={{width: (seconds / SECONDS * 100) + "%"}}/></div>
         <div className={styles.levels} aria-label="Choose a client challenge">
@@ -174,7 +174,7 @@ export default function Webcraft() {
             <p>Tap or drag into the canvas.</p>
             <div className={styles.blockList}>{blocks.map(block => <button type="button" key={block.id} title={block.hint} disabled={!running || selected.includes(block.id)} draggable={running && !selected.includes(block.id)} onDragStart={e => {setDragging(block.id); e.dataTransfer.setData("text/plain", block.id); e.dataTransfer.effectAllowed="move";}} onDragEnd={() => setDragging(null)} onClick={() => add(block.id)}><span>{block.icon}</span><b>{block.label}</b><i>{selected.includes(block.id) ? "✓" : "+"}</i></button>)}</div>
             <div className={styles.panelTitle}><span>02</span><strong>Design system</strong></div>
-            <div className={styles.swatches}>{themes.map(item => <button type="button" key={item.id} disabled={!running} aria-pressed={theme === item.id} onClick={() => setTheme(item.id)}><i style={{background:item.ink}}/><span>{item.label}</span></button>)}</div>
+            <div className={styles.swatches}>{themes.map(item => <button type="button" key={item.id} disabled={!running} aria-pressed={(phase === "ready" ? brief.theme : theme) === item.id} onClick={() => setTheme(item.id)}><i style={{background:item.ink}}/><span>{item.label}</span></button>)}</div>
             <div className={styles.panelTitle}><span>03</span><strong>Launch checks</strong></div>
             <label className={styles.check}><input type="checkbox" checked={responsive} disabled={!running} onChange={e => setResponsive(e.target.checked)}/><span>Responsive layout<small>Adapt to phones</small></span></label>
             <label className={styles.check}><input type="checkbox" checked={optimized} disabled={!running} onChange={e => setOptimized(e.target.checked)}/><span>Optimize assets<small>Lightweight artwork</small></span></label>
@@ -196,6 +196,7 @@ export default function Webcraft() {
               {phase === "ready" && <div className={styles.startOverlay}><div><span>CLIENT CHALLENGE / 0{level+1}</span><strong>{brief.name}</strong><p>Build the requested website in 60 seconds.</p><button type="button" className={styles.primary} onClick={() => start()}>Start challenge <span>↗</span></button><small>5 client briefs · no coding needed</small></div></div>}
             </div>
             <div className={styles.editorFoot}><span><i/> {phase === "ready" ? "Example website" : "Preview updates live"}</span><span>{displayBlocks.length} sections · {device} view</span></div>
+            {running && <div className={styles.editorPublish}><button type="button" className={styles.primary} onClick={publish}>Publish demo <span>↗</span></button></div>}
           </div>
           <aside className={styles.brief} aria-label="Client brief and score">
             <div className={styles.panelTitle}><span>04</span><strong>Client brief</strong></div>
@@ -205,8 +206,8 @@ export default function Webcraft() {
             <div className={styles.targetTheme}><span>Brand palette</span><strong><i style={{background: themes.find(item => item.id === brief.theme)!.ink}}/>{themes.find(item => item.id === brief.theme)!.label}</strong></div>
             <div className={styles.scoreHeading}><strong>Build score</strong><b>{phase === "ready" ? "—" : scores.total}<small>/100</small></b></div>
             <div className={styles.metrics}>{([["Content",scores.content,60],["Structure",scores.structure,15],["Brand match",scores.design,10],["Responsive",scores.mobile,10],["Optimization",scores.speed,5]] as const).map(([name,value,max]) => <div key={name}><span>{name}<b>{value}/{max}</b></span><div><i style={{width: (value/max*100)+"%"}}/></div></div>)}</div>
-            <button type="button" className={styles.primary} disabled={!running} onClick={publish}>Publish demo <span>↗</span></button>
-            <small className={styles.disclaimer}>Game scoring based on the brief, not an actual SEO or performance audit.</small>
+            <button type="button" className={styles.primary} onClick={phase === "ready" || phase === "finished" ? () => start() : publish}>{phase === "ready" ? "Start challenge" : phase === "finished" ? "Replay challenge" : "Publish demo"} <span>↗</span></button>
+            <small className={styles.disclaimer}>Match all requirements for 1,000 points + a time bonus. Game scores are not actual SEO or performance audits.</small>
           </aside>
         </div>
         {phase === "finished" && <div className={styles.results} role="status"><div><span className={styles.eyebrow}>✦ CHALLENGE COMPLETE</span><h3>{scores.total === 100 ? "Pixel-perfect delivery!" : scores.total >= 70 ? "Nice work, developer!" : "Every build is a step forward."}</h3><p>{scores.total}/100 build score · {score} points · best {best} points. {scores.total === 100 ? "Perfect brief match! Your remaining time earned bonus points." : "Try again to match the requested sections, order, palette and launch checks."}</p></div><div className={styles.resultActions}><button type="button" onClick={() => start()}>↻ Replay</button><button type="button" className={styles.primary} onClick={() => start((level+1)%briefs.length)}>Next client ↗</button></div></div>}
