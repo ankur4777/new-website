@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import MidnightSprint from "./midnight-sprint";
 import WebsiteShowcase, { TechnologyStack } from "./web-showcase";
 import {
   ArrowUpRight,
@@ -269,6 +270,7 @@ export default function WebDevelopmentPage() {
           </div>
         </div>
       </section>
+      <MidnightSprint />
       <TechnologyStack />
       <section className={`${styles.section} ${styles.foundation}`}>
         <div className={styles.container}>
