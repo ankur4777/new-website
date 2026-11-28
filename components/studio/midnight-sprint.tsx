@@ -12,6 +12,9 @@ import {
   ArrowLeft,
   ArrowRight,
   Flag,
+  Gauge,
+  Maximize,
+  Minimize,
   Heart,
   Pause,
   Play,
@@ -52,6 +55,8 @@ function readBest(mode: DriveMode) {
 function snapshot(round: DriveRound) {
   return {
     score: driveScore(round),
+    progress: Math.min(100, round.elapsed / DRIVE_SECONDS * 100),
+    pace: Math.round((0.32 + (round.elapsed / DRIVE_SECONDS) * 0.14 + (round.mode === "rush" ? 0.08 : 0) + (round.turboFor > 0 ? 0.08 : 0)) * 400),
     seconds: Math.max(0, Math.ceil(DRIVE_SECONDS - round.elapsed)),
     lives: round.lives,
     charge: round.charge,
@@ -81,6 +86,19 @@ export default function MidnightSprint() {
   const [newBest, setNewBest] = useState(false);
   const [supported, setSupported] = useState(true);
   const [announcement, setAnnouncement] = useState("");
+  const [fullscreen, setFullscreen] = useState(false);
+  useEffect(() => {
+    const sync = () => setFullscreen(document.fullscreenElement === board.current);
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement === board.current) await document.exitFullscreen();
+      else if (board.current?.requestFullscreen) await board.current.requestFullscreen();
+      else setAnnouncement("Fullscreen is not supported in this browser.");
+    } catch { setAnnouncement("Fullscreen is not available right now."); }
+  };
 
   const draw = useCallback(() => {
     if (context.current)
@@ -307,16 +325,15 @@ export default function MidnightSprint() {
       <div className={styles.container}>
         <div className={styles.heading}>
           <div>
-            <span className={styles.eyebrow}>TAKE A LITTLE DETOUR</span>
+            <span className={styles.eyebrow}>STUDIO ARCADE / 01</span>
             <h2 id="midnight-sprint-title">
-              Meet your next
+              Built for speed.
               <br />
-              <em>45-second obsession.</em>
+              <em>Made for the web.</em>
             </h2>
           </div>
           <p>
-            A little proof that websites can do more. Pick your car, dodge the
-            traffic and chase your personal best.
+            A playable browser experience, built with React and Canvas. Hit the night highway, collect energy and beat your best in 45 seconds.
           </p>
         </div>
         <div
@@ -369,6 +386,9 @@ export default function MidnightSprint() {
             >
               {phase === "paused" ? <Play size={17} /> : <Pause size={17} />}
             </button>
+            <button className={styles.pauseButton} aria-label={fullscreen ? "Exit fullscreen" : "Enter fullscreen"} onClick={toggleFullscreen}>
+              {fullscreen ? <Minimize size={17} /> : <Maximize size={17} />}
+            </button>
           </div>
           <div className={styles.arena}>
             <div className={styles.stage}>
@@ -384,6 +404,9 @@ export default function MidnightSprint() {
                 role="img"
                 aria-label="A three-lane neon highway. Use the steering controls to dodge traffic and collect energy."
               />
+              <div className={styles.trackProgress} aria-label={`Race progress ${Math.round(hud.progress)} percent`}>
+                <div style={{ width: `${hud.progress}%` }} />
+              </div>
               <div className={styles.roadHud}>
                 <span aria-label={`${hud.lives} lives remaining`}>
                   {[0, 1, 2].map((index) => (
@@ -406,6 +429,12 @@ export default function MidnightSprint() {
                   </span>
                 )}
               </div>
+              {phase === "playing" && (
+                <div className={styles.telemetry}>
+                  <div className={styles.trackInfo}><span>01 / NIGHT CITY</span><strong>{mode.toUpperCase()} RUN</strong></div>
+                  <div className={styles.pace}><Gauge size={20} /><div><strong>{hud.pace}</strong><span>ARCADE KM/H</span></div></div>
+                </div>
+              )}
               {phase !== "playing" && (
                 <div className={styles.overlay}>
                   <div className={styles.overlayCard}>
@@ -435,31 +464,33 @@ export default function MidnightSprint() {
                               : "RUN COMPLETE"
                             : phase === "paused"
                               ? "TAKE YOUR TIME"
-                              : "THREE LANES. ONE OPEN ROAD."}
+                              : "NIGHT CITY / TIME ATTACK"}
                         </span>
                         <h3>
                           {phase === "finished" ? (
                             round.current.endedBy === "time" ? (
-                              "Finish line, found."
+                              "FINISH LINE."
                             ) : (
-                              "A bold little detour."
+                              "RUN COMPLETE."
                             )
                           ) : phase === "paused" ? (
-                            "Parked for a moment."
+                            "RACE PAUSED."
                           ) : (
                             <>
-                              Ready to make
-                              <br />a little getaway?
+                              MIDNIGHT
+                              <br /><em>SPRINT</em>
                             </>
                           )}
                         </h3>
                         <p>
                           {phase === "ready"
-                            ? "Collect energy. Dodge traffic. Charge your turbo. How far can you go?"
+                            ? "45 seconds. Three lanes. One goal: beat your record."
                             : phase === "paused"
                               ? "Your time and score are right where you left them."
                               : `${hud.score.toLocaleString()} points · ${hud.bolts} energy pickups · ${hud.nearMisses} close calls`}
                         </p>
+                        {phase === "ready" && <div className={styles.raceFacts}><span><strong>45s</strong> TIME ATTACK</span><span><strong>3</strong> LIVES</span><span><strong>2</strong> MODES</span></div>}
+                        {phase === "finished" && <div className={styles.raceFacts}><span><strong>{hud.score.toLocaleString()}</strong> SCORE</span><span><strong>{best[mode].toLocaleString()}</strong> BEST</span><span><strong>{hud.nearMisses}</strong> NEAR MISSES</span></div>}
                         <button
                           className={styles.playButton}
                           onClick={phase === "paused" ? resume : start}
@@ -472,10 +503,10 @@ export default function MidnightSprint() {
                             <ArrowRight size={17} />
                           )}{" "}
                           {phase === "paused"
-                            ? "Back to the road"
+                            ? "RESUME RACE"
                             : phase === "finished"
-                              ? "Race again"
-                              : "Start your engine"}
+                              ? "RACE AGAIN"
+                              : "START RACE"}
                         </button>
                         {phase !== "ready" && (
                           <button
@@ -536,7 +567,11 @@ export default function MidnightSprint() {
             >
               <div className={styles.garage}>
                 <span className={styles.panelLabel}>YOUR GARAGE</span>
-                <h3>Make it your ride.</h3>
+                <h3>SELECT YOUR RIDE</h3>
+                <div className={styles.carPreview} aria-hidden="true">
+                  <svg viewBox="0 0 240 110" role="presentation"><ellipse cx="120" cy="92" rx="97" ry="10" fill="#000" opacity=".55"/><path d="M18 67 L39 51 78 45 103 19 158 19 194 48 219 57 229 75 223 88 18 88 10 77Z" fill={paint}/><path d="M83 44 108 24 154 24 181 46Z" fill="#142a3b"/><path d="M16 68 72 62 185 58 226 65 220 78 14 78Z" fill="#fff" opacity=".2"/><path d="M16 80 H224 L220 89 H20Z" fill="#111721"/><path d="M195 55 218 60 224 67 196 64Z" fill="#f1ffff"/><path d="M18 69 38 64 43 69 18 74Z" fill="#ff4d66"/>{[57,185].map(x=><g key={x}><circle cx={x} cy="83" r="17" fill="#080b10"/><circle cx={x} cy="83" r="11" fill="#647588"/><circle cx={x} cy="83" r="5" fill="#121b27"/></g>)}</svg>
+                  <span>{paints.find(color => color.value === paint)?.name.toUpperCase()} / GT-01</span>
+                </div>
                 <div
                   className={styles.paintPicker}
                   role="group"
@@ -548,7 +583,7 @@ export default function MidnightSprint() {
                       style={{ background: color.value }}
                       aria-label={`${color.name} car`}
                       aria-pressed={paint === color.value}
-                      disabled={phase === "playing"}
+                      disabled={phase === "playing" || phase === "paused"}
                       onClick={() => setPaint(color.value)}
                     >
                       {paint === color.value && <span />}
@@ -583,7 +618,7 @@ export default function MidnightSprint() {
                 </p>
               </div>
               <div className={styles.howTo}>
-                <span className={styles.panelLabel}>THE QUICK GUIDE</span>
+                <span className={styles.panelLabel}>RACE BRIEFING</span>
                 <div>
                   <Zap size={18} />
                   <p>
