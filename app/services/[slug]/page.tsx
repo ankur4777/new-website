@@ -9,6 +9,7 @@ import {
   Accordion,
   ProjectVisual,
 } from "@/components/studio/ui";
+import WebDevelopmentPage from "@/components/studio/web-development-page";
 import MarketingPage from "@/components/studio/marketing-page";
 import ServiceDemo from "@/components/studio/service-demo";
 import type { Metadata } from "next";
@@ -32,6 +33,7 @@ export default async function ServiceDetail({
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
+  if (slug === "web-development") return <WebDevelopmentPage />;
   if (slug === "digital-marketing") return <MarketingPage />;
   const concept = projects.find((project) => project.disciplines.includes(slug));
   const next = services[(services.indexOf(s) + 1) % services.length];
