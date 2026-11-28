@@ -908,3 +908,29 @@
   .instructions { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .trackProgress > div { transition: none; } }
+
+/* Avoid a cramped header on small phones and preserve clear controls in landscape. */
+@media (max-width: 400px) {
+  .topbar { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+  .brand { grid-column: 1; grid-row: 1; }
+  .hud { grid-column: 1/-1; grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); width: 100%; padding-top: 9px; border-top: 1px solid var(--edge); }
+  .hud > div { min-width: 0; }
+  .hud span { font-size: 9px; }
+  .hud strong { font-size: 21px; }
+  .pauseButton { grid-row: 1; width: 36px; height: 36px; }
+  .stage { min-height: 290px; }
+  .section .overlayCard h3 { font-size: clamp(32px,10vw,42px); }
+  .charge > span { max-width: 85px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .game:fullscreen .topbar { padding: 6px 14px; }
+  .game:fullscreen .stage { min-height: 180px; }
+  .game:fullscreen .overlay { padding: 14px 28px; }
+  .game:fullscreen .overlayIcon { display: none; }
+  .game:fullscreen .section .overlayCard h3, .game:fullscreen .overlayCard h3 { font-size: 38px; }
+  .game:fullscreen .overlayCard p { margin: 6px 0; }
+  .game:fullscreen .raceFacts { margin: 8px 0; }
+  .game:fullscreen .raceFacts strong { font-size: 18px; }
+  .game:fullscreen .playButton { padding: 9px 16px; }
+  .game:fullscreen .controls { padding: 6px 16px; }
+}
