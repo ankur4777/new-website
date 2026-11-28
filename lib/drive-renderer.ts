@@ -14,7 +14,7 @@ function rounded(
 
 function roadPoint(lane: number, depth: number, width: number, height: number) {
   const horizon = height * 0.30;
-  const halfRoad = width * (0.06 + depth * 0.4);
+  const halfRoad = width * (0.06 + depth ** 1.8 * 0.4);
   return {
     x: width / 2 + ((lane - 1) * halfRoad * 2) / 3,
     y: horizon + (height - horizon) * depth ** 1.8,
@@ -166,7 +166,7 @@ export function renderDrive(
   ctx.lineTo(width * 0.04, height);
   ctx.closePath();
   ctx.fill();
-  // Alternating rumble strips and reflective track marks follow the same projection as traffic.
+  // Reflective track marks follow the same perspective as traffic.
   const offset = (round.distance * 0.03) % 0.12;
   for (let depth = 0.02 + offset; depth < 1.1; depth += 0.12) {
     const near = roadPoint(1, depth, width, height);
@@ -283,7 +283,7 @@ export function renderDrive(
       player.x,
       player.y,
       carWidth * 0.75,
-      carWidth * 1.06,
+      carWidth * 0.65,
       0,
       0,
       Math.PI * 2,
