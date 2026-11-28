@@ -295,6 +295,7 @@ export const services: Service[] = [
 export const projects = [
   {
     slug: "orbit",
+    disciplines: ["web-applications", "software-development"],
     name: "Orbit",
     category: "Applications",
     type: "SaaS platform concept",
@@ -310,6 +311,7 @@ export const projects = [
   },
   {
     slug: "mono",
+    disciplines: ["web-development"],
     name: "Mono",
     category: "Websites",
     type: "E-commerce concept",
@@ -324,6 +326,7 @@ export const projects = [
   },
   {
     slug: "stride",
+    disciplines: ["app-development"],
     name: "Stride",
     category: "Applications",
     type: "Mobile app concept",
@@ -338,6 +341,7 @@ export const projects = [
   },
   {
     slug: "onda",
+    disciplines: ["digital-marketing"],
     name: "Onda",
     category: "Marketing",
     type: "Digital campaign concept",

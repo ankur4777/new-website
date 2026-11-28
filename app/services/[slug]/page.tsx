@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { services } from "@/lib/studio-content";
+import { projects, services } from "@/lib/studio-content";
 import {
   Arrow,
   Button,
   Eyebrow,
   Icon,
   Accordion,
+  ProjectVisual,
 } from "@/components/studio/ui";
 import ServiceDemo from "@/components/studio/service-demo";
 import type { Metadata } from "next";
@@ -30,6 +31,7 @@ export default async function ServiceDetail({
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
+  const concept = projects.find((project) => project.disciplines.includes(slug));
   const next = services[(services.indexOf(s) + 1) % services.length];
   return (
     <div style={{ "--page-accent": s.accent } as React.CSSProperties}>
@@ -38,18 +40,10 @@ export default async function ServiceDetail({
           ← ALL EXPERTISE
         </Link>
         <div className="detail-hero-top">
-          <Eyebrow>
-            /{s.number} — {s.name.toUpperCase()}
-          </Eyebrow>
-          <span className="detail-service-icon">
-            <Icon name={s.icon} size={34} />
-          </span>
+          <Eyebrow>OUR EXPERTISE</Eyebrow>
+          <span className="detail-service-icon"><Icon name={s.icon} size={34} /></span>
         </div>
-        <h1>
-          {s.headline[0]}
-          <br />
-          <span className="service-accent">{s.headline[1]}</span>
-        </h1>
+        <h1 className="discipline-title">{s.name}</h1>
         <div className="detail-hero-bottom">
           <p>{s.description}</p>
           <Button href={`/contact?service=${s.slug}`}>
@@ -68,18 +62,7 @@ export default async function ServiceDetail({
       </section>
       <section className="section-wrap section-space">
         <div className="section-heading reveal">
-          <div>
-            <Eyebrow>THE DETAILS THAT MAKE THE DIFFERENCE</Eyebrow>
-            <h2>
-              Thoughtfully made.
-              <br />
-              <span className="muted">Purposefully connected.</span>
-            </h2>
-          </div>
-          <p className="section-aside">
-            A clear purpose behind every choice. An experience shaped around the
-            people who use it.
-          </p>
+          <h2>What we can help with</h2>
         </div>
         <div className="capabilities-grid">
           {s.capabilities.map((c, i) => (
@@ -118,6 +101,17 @@ export default async function ServiceDetail({
           ))}
         </div>
       </section>
+      {concept && (
+        <section className="section-wrap expertise-case">
+          <div className="expertise-case-art"><ProjectVisual theme={concept.theme} /></div>
+          <div className="expertise-case-copy">
+            <Eyebrow>{concept.type}</Eyebrow>
+            <h2>{concept.name}</h2>
+            <p>{concept.summary}</p>
+            <Link href={`/work/${concept.slug}`} className="text-link">Explore the concept <Arrow /></Link>
+          </div>
+        </section>
+      )}
       <section className="section-wrap section-space faq-home">
         <div>
           <Eyebrow>A LITTLE MORE CLARITY</Eyebrow>

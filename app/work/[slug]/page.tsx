@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "@/lib/studio-content";
+import { projects, services } from "@/lib/studio-content";
 import { Eyebrow, ProjectVisual, Button, Arrow } from "@/components/studio/ui";
 import type { Metadata } from "next";
 export function generateStaticParams() {
@@ -64,6 +64,11 @@ export default async function Project({
           <p>{p.challenge}</p>
           <Eyebrow>THE DESIGN DIRECTION</Eyebrow>
           <p>{p.approach}</p>
+          <nav className="concept-disciplines" aria-label="Related expertise">
+            {services.filter((service) => p.disciplines.includes(service.slug)).map((service) => (
+              <Link className="text-link" key={service.slug} href={`/services/${service.slug}`}>{service.name} <Arrow /></Link>
+            ))}
+          </nav>
           <div className="concept-notice">
             INDEPENDENT CONCEPT
             <p>

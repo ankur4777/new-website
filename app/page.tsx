@@ -102,7 +102,7 @@ export default function Home() {
                 audience.
               </p>
               <Link href="/services" className="text-link">
-                Meet your possibilities
+                Explore all services
                 <Arrow />
               </Link>
             </div>

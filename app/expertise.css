@@ -1,0 +1,45 @@
+.expertise-directory { scroll-margin-top: 6rem; }
+.expertise-cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(.8rem, 2vw, 1.5rem);
+  margin-top: 2rem;
+}
+.expertise-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+  border: 1px solid color-mix(in srgb, var(--discipline) 34%, var(--surface));
+  border-radius: 1.25rem;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--discipline) 10%, var(--surface)), var(--surface) 65%);
+}
+.expertise-card:nth-last-child(-n+2) { grid-column: span 3; }
+.expertise-symbol {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  color: var(--discipline);
+  background: color-mix(in srgb, var(--discipline) 12%, var(--surface));
+}
+.expertise-card h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); margin: 1.5rem 0 .7rem; }
+.expertise-card p, .expertise-case p { line-height: 1.65; }
+.expertise-card-action { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.6rem; }
+.expertise-card:hover, .expertise-card:focus-visible { border-color: var(--discipline); }
+.expertise-card:focus-visible { outline: 2px solid var(--discipline); outline-offset: 3px; }
+.detail-hero .discipline-title { color: var(--page-accent); font-size: clamp(2.6rem, 7vw, 6.8rem); overflow-wrap: break-word; }
+.expertise-case { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.expertise-case-art { min-width: 0; overflow: hidden; border-radius: 1rem; }
+.expertise-case-copy { display: grid; justify-items: start; gap: 1rem; }
+.concept-disciplines { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.concept-disciplines a { min-height: 44px; }
+@media (max-width: 900px) {
+  .expertise-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .expertise-cards .expertise-card { grid-column: auto; }
+}
+@media (max-width: 640px) {
+  .expertise-cards, .expertise-case { grid-template-columns: minmax(0, 1fr); }
+}

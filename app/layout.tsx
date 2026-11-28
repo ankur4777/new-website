@@ -7,6 +7,7 @@ import "./spark-catch.css";
 import "./domino-logic.css";
 import "./project-builder.css";
 import "./concept-preview.css";
+import "./expertise.css";
 import SiteShell from "@/components/studio/site-shell";
 import { company } from "@/lib/studio-content";
 export const metadata: Metadata = {

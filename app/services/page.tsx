@@ -7,27 +7,19 @@ import {
   Button,
   Eyebrow,
   Icon,
-  ServicesList,
+
   Accordion,
 } from "@/components/studio/ui";
-export const metadata: Metadata = { title: "Our expertise" };
+export const metadata: Metadata = { title: "Our expertise", description: "Explore digital marketing, websites, web applications, custom software and mobile app development. Find the right service for your project." };
 export default function Services() {
   return (
     <>
       <section className="page-hero services-hero section-wrap">
         <div className="page-hero-copy">
-          <Eyebrow>OUR EXPERTISE / FIVE WAYS FORWARD</Eyebrow>
-          <h1>
-            Connected thinking.
-            <br />
-            <span className="gradient-text">Endless possibility.</span>
-          </h1>
-          <p>
-            Your business is more than a website, a campaign, or an app. We
-            bring the right pieces together to build something that works as
-            one.
-          </p>
-          <Button href="/contact">Find your next move</Button>
+          <Eyebrow>OUR EXPERTISE</Eyebrow>
+          <h1>Digital services<br /><span className="gradient-text">for your business.</span></h1>
+          <p>Reach new customers, launch a digital product, or simplify how your team works. Explore the services behind each goal.</p>
+          <Button href="#service-directory">Explore the services</Button>
         </div>
         <div className="services-hero-art">
           <Scene variant="small" />
@@ -37,16 +29,19 @@ export default function Services() {
           <span>EXPLORE BELOW ↓</span>
         </div>
       </section>
-      <section className="section-wrap service-hub section-space">
-        <div className="section-intro">
-          <Eyebrow>THOUGHTFULLY CONNECTED</Eyebrow>
-          <h2>
-            A bigger picture.
-            <br />
-            <span className="muted">Every detail considered.</span>
-          </h2>
+      <section id="service-directory" className="section-wrap section-space expertise-directory">
+        <h2>Find your service</h2>
+        <div className="expertise-cards">
+          {services.map((service) => (
+            <Link key={service.slug} href={`/services/${service.slug}`} className="expertise-card"
+              style={{ "--discipline": service.accent } as React.CSSProperties}>
+              <span className="expertise-symbol"><Icon name={service.icon} size={30} /></span>
+              <h3>{service.name}</h3>
+              <p>{service.description}</p>
+              <span className="expertise-card-action">Explore service <Arrow /></span>
+            </Link>
+          ))}
         </div>
-        <ServicesList />
       </section>
       <section className="section-wrap section-space">
         <div className="why-grid">
