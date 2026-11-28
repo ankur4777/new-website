@@ -238,3 +238,6 @@
   .scoreHeading { padding-top: 16px !important; }
 }
 @media(prefers-reduced-motion:reduce) { .section *, .section *::before, .section *::after { transition: none !important; animation: none !important; } }
+
+.editorPublish { display: none; }
+@media(max-width:800px) { .editorPublish { display: block; padding: 10px 15px 14px; } }
