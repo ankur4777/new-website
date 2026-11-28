@@ -344,11 +344,11 @@ export default function WebDevelopmentPage() {
         </div>
       </section>
       <DevelopmentRoadmap />
-      <section className={`${styles.section} ${styles.handover}`}>
+      <section className={`${styles.section} ${styles.handover}`} aria-labelledby="handover-title">
         <div className={`${styles.container} ${styles.handoverGrid}`}>
-          <div>
-            <span className={styles.eyebrow}>READY FOR WHAT COMES NEXT</span>
-            <h2>
+          <div className={styles.handoverIntro}>
+            <span className={styles.handoverEyebrow}><span /> READY FOR WHAT COMES NEXT</span>
+            <h2 id="handover-title">
               Built for your business.
               <br />
               <em>Ready for your team.</em>
@@ -357,30 +357,45 @@ export default function WebDevelopmentPage() {
               We agree the scope before we start, including the pages,
               integrations, content responsibilities and support you need.
             </p>
-            <Link
-              className={styles.primary}
-              href="/contact?service=web-development"
-            >
-              Tell us about your project <ArrowUpRight size={18} />
-            </Link>
-          </div>
-          <div className={styles.checklist}>
-            <div>
-              <Layers3 size={24} />
-              <strong>A thoughtful handover</strong>
+            <div className={styles.handoverActions}>
+              <Link className={styles.primary} href="/contact?service=web-development">
+                Tell us about your project <ArrowUpRight size={18} />
+              </Link>
+              <span>Let's plan the right fit for your business.</span>
             </div>
-            {[
-              "Agreed pages and responsive layouts",
-              "Connected forms and scoped integrations",
-              "Page titles, metadata and launch checks",
-              "CMS guidance where included",
-              "An agreed plan for ongoing support",
-            ].map((item) => (
-              <p key={item}>
-                <Check size={17} />
-                {item}
-              </p>
-            ))}
+          </div>
+          <div className={styles.handoverPackage}>
+            <div className={styles.packageHeader}>
+              <div className={styles.packageIcon}><Layers3 size={25} strokeWidth={1.6} /></div>
+              <div>
+                <span className={styles.packageKicker}>YOUR WEBSITE HANDOVER</span>
+                <h3>A thoughtful handover.</h3>
+              </div>
+            </div>
+            <div className={styles.packageGrid}>
+              {[
+                { icon: Smartphone, title: "Your website", copy: "Agreed pages and responsive layouts." },
+                { icon: Code2, title: "Connected features", copy: "Connected forms and scoped integrations." },
+                { icon: Search, title: "Launch essentials", copy: "Page titles, metadata and launch checks." },
+                { icon: PanelTop, title: "Content in your hands", copy: "CMS guidance where included." },
+                { icon: Layers3, title: "Support beyond launch", copy: "An agreed plan for ongoing support." },
+              ].map((item, index) => (
+                <article className={styles.packageItem} key={item.title}>
+                  <div className={styles.itemTop}>
+                    <span className={styles.itemIcon}><item.icon size={21} strokeWidth={1.7} /></span>
+                    <span className={styles.itemNumber}>0{index + 1}</span>
+                  </div>
+                  <div className={styles.itemCopy}>
+                    <h4>{item.title}</h4>
+                    <p>{item.copy}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className={styles.packageNote}>
+              <span><Check size={15} strokeWidth={2} /></span>
+              <p>Deliverables and support are agreed with you before we build.</p>
+            </div>
           </div>
         </div>
       </section>
