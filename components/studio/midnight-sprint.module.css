@@ -773,3 +773,138 @@
     height: auto;
   }
 }
+
+/* Arcade presentation: prioritize the actual road and keep all controls within reach. */
+.section {
+  --accent: #d9ff43; --muted: #a4b0be; --edge: #283747;
+  background: radial-gradient(ellipse at 80% 10%, #153a3e 0, transparent 44%), #090e16;
+  color: #f1f6ff; padding: clamp(64px, 8vw, 120px) 0;
+}
+.container { width: min(1380px, 92%); }
+.eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .2em; }
+.heading h2 { font-weight: 750; font-size: clamp(36px, 5.5vw, 76px); line-height: .98; letter-spacing: -.055em; }
+.section .heading h2 em { color: var(--accent); }
+.heading > p { color: #b2bfcb !important; font-size: 14px; max-width: 370px; }
+.game { background: #0a111a; border: 1px solid #344657; border-radius: 12px; box-shadow: 0 28px 90px #0009; }
+.game:focus-visible, .section button:focus-visible { outline-color: var(--accent); }
+.topbar { background: #101923; border-color: var(--edge); padding: 15px 22px; gap: 12px; }
+.brand { color: var(--accent); gap: 12px; }
+.brand strong { color: #cbd6e0; font-size: 10px; font-weight: 850; letter-spacing: .17em; line-height: 1.12; }
+.brand strong > span { color: #fff; font-size: 23px; font-style: italic; letter-spacing: -.035em; }
+.hud { gap: clamp(16px, 4vw, 50px); margin-right: 8px; }
+.hud span { color: #a4b0be; font-size: 10px; font-weight: 700; }
+.hud strong { color: white; font-size: 27px; font-weight: 750; letter-spacing: -.06em; }
+.hud > div:nth-child(2) strong { color: var(--accent); }
+.hud small { color: var(--muted); }
+.pauseButton { flex-shrink: 0; width: 40px; height: 40px; background: #1c2936; color: #e4f1fd; border-color: #405363; border-radius: 6px; }
+.pauseButton:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.arena { grid-template-columns: minmax(0,1fr); }
+.stage { grid-column: 1; grid-row: 1; aspect-ratio: 16/8.7; min-height: 360px; }
+.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 65px #060c1675; z-index: 0; }
+.trackProgress { height: 4px; background: #101b24ba; position: absolute; top: 0; left: 0; right: 0; z-index: 3; pointer-events: none; }
+.trackProgress > div { height: 100%; background: var(--accent); box-shadow: 0 0 13px #d9ff4399; transition: width .1s linear; }
+.roadHud { z-index: 1; top: 17px; left: 20px; right: 20px; }
+.roadHud > span { color: #ff5f75; background: #0a1423d9; padding: 10px 12px; border: 1px solid #58728a66; border-radius: 6px; }
+.roadHud .shield { color: #69f8ef; background: #0a2530dd; }
+.roadHud .turboLabel { color: var(--accent); font-weight: 800; }
+.telemetry { position: absolute; left: 22px; right: 22px; bottom: 20px; display: flex; justify-content: space-between; align-items: end; pointer-events: none; z-index: 1; gap: 10px; }
+.trackInfo, .pace { background: #091320d9; border: 1px solid #405363; border-radius: 6px; padding: 11px 15px; }
+.trackInfo span, .pace span { color: #aabac8; display: block; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+.trackInfo strong { color: #f3f8ff; display: block; margin-top: 4px; font-size: 13px; font-style: italic; }
+.pace { display: flex; align-items: center; gap: 10px; color: var(--accent); }
+.pace strong { font: italic 800 clamp(27px,4vw,45px)/.95 monospace; color: #f3f8ff; display: block; }
+.pace span { margin-top: 4px; }
+.overlay { justify-content: flex-start; padding: clamp(18px, 5vw, 74px); background: linear-gradient(90deg,#060d18f5 0%,#071322bf 35%,#07132230 70%,transparent 100%); }
+.overlayCard { width: min(450px,100%); text-align: left; padding: 0; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+.overlayIcon { margin: 0 0 18px; width: 44px; height: 44px; background: #d9ff431a; color: var(--accent); border: 1px solid #d9ff4360; border-radius: 7px; }
+.overlayLabel { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .17em; margin-bottom: 12px; }
+.section .overlayCard h3 { font-size: clamp(37px,6.2vw,94px); font-style: italic; font-weight: 850; line-height: .9; letter-spacing: -.055em; color: #fff; text-shadow: 0 3px 15px #0009; }
+.section .overlayCard h3 em { font-style: inherit; color: var(--accent); }
+.section .overlayCard p { margin: 17px 0; max-width: 340px; color: #d1dfeb; font-size: 14px; line-height: 1.5; }
+.raceFacts { display: flex; gap: clamp(12px,3vw,30px); margin: 22px 0; }
+.raceFacts > span { display: grid; gap: 5px; color: #aebdca; font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+.raceFacts strong { color: white; font-size: 24px; font-weight: 800; font-style: italic; line-height: 1; }
+.playButton { background: var(--accent); color: #0a1514; border: 0; border-radius: 5px; font-size: 15px; font-weight: 850; letter-spacing: .08em; padding: 17px 28px; min-width: 190px; box-shadow: 0 8px 28px #d9ff4333; }
+.playButton:hover { background: #efffa5; }
+.garageButton { margin: 16px 0 0; font-size: 12px; color: #d6e1ed; text-decoration: underline; }
+.game[data-phase="playing"] .sidebar { display: none; }
+.game[data-phase="paused"] .sidebar { display: none; }
+.sidebar { grid-column: 1; grid-row: 3; height: auto; background: #101923; border: 0; border-top: 1px solid var(--edge); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(130px,.6fr); align-items: center; padding: 24px; gap: 26px; }
+.panelLabel { font-size: 10px; letter-spacing: .12em; color: var(--accent); }
+.section .garage h3 { font-weight: 800; font-size: 18px; color: #fff; }
+.carPreview { display: grid; place-items: center; background: radial-gradient(ellipse at center, #38556b, #16232f 64%, #101923); border: 1px solid #344657; border-radius: 6px; margin: 0 0 14px; padding: 4px 8px 10px; overflow: hidden; }
+.carPreview svg { width: min(100%,220px); height: 86px; display: block; }
+.carPreview span { font-size: 10px; font-weight: 700; letter-spacing: .12em; color: #e3edf5; }
+.paintPicker { gap: 13px; margin-bottom: 15px; }
+.paintPicker button { width: 32px; height: 32px; border-color: #101923; }
+.paintPicker button[aria-pressed="true"] { outline: 2px solid var(--accent); }
+.modePicker { background: #0b1119; border-color: #344657; }
+.modePicker button { font-size: 12px; color: #b1bfca; padding: 9px; font-weight: 750; }
+.modePicker button[aria-pressed="true"] { color: #0c141c; background: var(--accent); border-color: var(--accent); }
+.section .garage p, .howTo p > span { font-size: 12px; color: #b4c1cd; line-height: 1.6; }
+.howTo strong { font-size: 13px; color: #e9f1f7; }
+.howTo svg { color: var(--accent); width: 21px; }
+.bestNote { grid-column: auto; padding: 18px 0 18px 20px; border: 0; border-left: 1px solid var(--edge); font-size: 12px; color: #b4c1cd; align-items: center; }
+.bestNote svg { color: var(--accent); }
+.controls { grid-column: 1; grid-row: 2; background: #101923; border-color: var(--edge); padding: 14px 22px; gap: 15px; }
+.game[data-phase="ready"] .controls, .game[data-phase="finished"] .controls { display: none; }
+.steering button { width: 62px; height: 49px; color: #f4faff; border-color: #50667a; border-radius: 5px; background: #243547; }
+.steering button:active:not(:disabled) { background: #d9ff43; color: #0b141b; }
+.charge i { height: 13px; width: 32px; border-color: #4a6274; background: #20303e; transform: skew(-12deg); }
+.charge i[data-filled="true"] { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px #d9ff4355; }
+.charge > span { color: #c3d0de; font-size: 12px; }
+.boostButton { background: var(--accent); color: #0a1514; border: 0; font-weight: 850; min-height: 49px; font-size: 14px; text-transform: uppercase; }
+.boostButton > span { border-color: #586a28; }
+.instructions { color: #b0bdc9 !important; font-size: 12px; }
+.instructions kbd { background: #15222e; border-color: #405363; color: #e8f3ff; font-size: 11px; }
+.game:fullscreen { width: 100%; height: 100%; overflow: auto; border: none; border-radius: 0; display: flex; flex-direction: column; }
+.game:fullscreen .arena { flex: 1; grid-template-rows: minmax(0,1fr) auto; min-height: 0; }
+.game:fullscreen .stage { aspect-ratio: auto; min-height: 250px; height: 100%; }
+.game:fullscreen .sidebar { grid-row: 3; }
+@media (max-width: 760px) {
+  .heading { margin-bottom: 24px; }
+  .stage { aspect-ratio: 4/3; min-height: 0; }
+  .sidebar { grid-template-columns: 1fr 1fr; padding: 18px; gap: 20px; }
+  .bestNote { grid-column: 1/-1; border: 0; border-top: 1px solid var(--edge); padding: 12px 0 0; }
+  .overlay { padding: 25px; }
+  .section .overlayCard h3 { font-size: clamp(35px,8vw,66px); }
+}
+@media (max-width: 480px) {
+  .container { width: 94%; }
+  .topbar { padding: 10px 9px; gap: 6px; }
+  .brand { gap: 4px; }
+  .brand strong { font-size: 7px; letter-spacing: .07em; }
+  .brand strong > span { font-size: 14px; }
+  .hud { gap: 9px; margin-right: 0; }
+  .hud span { font-size: 7px; }
+  .hud strong { font-size: 18px; }
+  .pauseButton { width: 30px; height: 33px; }
+  .stage { aspect-ratio: 4/5; }
+  .overlay { align-items: flex-end; padding: 17px; background: linear-gradient(0deg,#07121ff5 0%,#07121fb3 43%,#07121f10 95%); }
+  .overlayCard { width: 100%; }
+  .overlayIcon { display: none; }
+  .overlayLabel { font-size: 9px; margin-bottom: 7px; }
+  .section .overlayCard h3 { font-size: clamp(37px,11vw,52px); }
+  .section .overlayCard p { font-size: 12px; margin: 10px 0; }
+  .raceFacts { gap: 17px; margin: 12px 0; }
+  .raceFacts strong { font-size: 20px; }
+  .raceFacts > span { font-size: 8px; }
+  .playButton { width: 100%; font-size: 13px; padding: 13px 12px; min-width: 0; }
+  .roadHud { top: 12px; left: 12px; right: 12px; gap: 6px; }
+  .roadHud > span { padding: 6px 8px; }
+  .telemetry { left: 9px; right: 9px; bottom: 10px; }
+  .trackInfo,.pace { padding: 7px; }
+  .trackInfo span,.pace span { font-size: 7px; }
+  .trackInfo strong { font-size: 10px; }
+  .pace strong { font-size: 24px; }
+  .pace svg { width: 14px; }
+  .sidebar { grid-template-columns: 1fr; gap: 20px; padding: 16px; }
+  .bestNote { grid-column: 1; }
+  .controls { padding: 10px; gap: 8px; flex-wrap: nowrap; }
+  .steering button { width: 44px; height: 44px; }
+  .charge i { width: 15px; height: 9px; }
+  .charge > span { font-size: 9px; }
+  .boostButton { min-height: 44px; font-size: 11px; padding: 8px 10px; }
+  .instructions { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .trackProgress > div { transition: none; } }
