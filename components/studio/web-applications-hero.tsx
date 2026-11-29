@@ -1,63 +1,502 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowUpRight, ArrowRight, Check, Layers3, PanelTop, Workflow, Users } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Bell,
+  Check,
+  CheckCheck,
+  ChevronRight,
+  CircleDot,
+  ClipboardCheck,
+  FileBarChart,
+  FolderOpen,
+  LayoutDashboard,
+  LockKeyhole,
+  Pause,
+  Play,
+  RotateCcw,
+  Search,
+  Send,
+  Settings2,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  Workflow,
+} from "lucide-react";
 import styles from "./web-applications-hero.module.css";
 
-const stages = ["To do", "In progress", "Done"] as const;
-type Task = { id: string; title: string; area: string; owner: string; stage: number };
-const initialTasks: Task[] = [
-  { id:"OP-104", title:"Customer onboarding", area:"Customer portal", owner:"AM", stage:0 },
-  { id:"OP-105", title:"Monthly report", area:"Analytics", owner:"SK", stage:0 },
-  { id:"OP-102", title:"Review new requests", area:"Operations", owner:"JR", stage:1 },
-  { id:"OP-103", title:"Connect payment API", area:"Integration", owner:"AM", stage:1 },
-  { id:"OP-101", title:"Set up team access", area:"Permissions", owner:"SK", stage:2 },
+const examples = [
+  {
+    name: "Project approvals",
+    icon: FolderOpen,
+    title: "Website launch",
+    subtitle: "A clear path from a new request to a live project.",
+    category: "DESIGN & DEVELOPMENT",
+    person: "Maya Chen",
+    initials: "MC",
+    assignment: "Project owner",
+    steps: ["Request", "Review", "Approve", "Launch"],
+    statuses: ["New request", "In review", "Approved", "Live"],
+    actions: [
+      "Start review",
+      "Approve project",
+      "Launch project",
+      "Run sample again",
+    ],
+    events: [
+      "Launch request received",
+      "Design and content reviewed",
+      "Project approved by the team",
+      "Website release is ready",
+    ],
+    outcome: "Ready to meet the world.",
+  },
+  {
+    name: "Team access",
+    icon: Users,
+    title: "A new team member",
+    subtitle: "The right people. The right permissions. One connected flow.",
+    category: "PEOPLE & PERMISSIONS",
+    person: "Jordan Reed",
+    initials: "JR",
+    assignment: "Workspace member",
+    steps: ["Request", "Verify", "Approve", "Grant"],
+    statuses: ["Access requested", "Verifying", "Approved", "Access active"],
+    actions: [
+      "Verify request",
+      "Approve access",
+      "Grant access",
+      "Run sample again",
+    ],
+    events: [
+      "Workspace invitation requested",
+      "Team and role verified",
+      "Access approved by an admin",
+      "Editor permissions granted",
+    ],
+    outcome: "Your team, ready to work.",
+  },
+  {
+    name: "Reporting",
+    icon: FileBarChart,
+    title: "The monthly picture",
+    subtitle: "From connected data to a report your team can act on.",
+    category: "DATA & REPORTING",
+    person: "Sam Taylor",
+    initials: "ST",
+    assignment: "Report owner",
+    steps: ["Schedule", "Process", "Review", "Deliver"],
+    statuses: ["Scheduled", "Processing", "Reviewed", "Delivered"],
+    actions: [
+      "Process report",
+      "Review report",
+      "Deliver report",
+      "Run sample again",
+    ],
+    events: [
+      "Monthly summary scheduled",
+      "Report data prepared",
+      "Report reviewed by the team",
+      "Summary delivered to the workspace",
+    ],
+    outcome: "Clarity, delivered.",
+  },
 ];
-const initial = () => initialTasks.map(task=>({...task}));
+const stepIcons = [CircleDot, Search, ClipboardCheck, Send];
 
-export default function WebApplicationsHero(){
-  const [tasks,setTasks]=useState(initial);
-  const [selectedId,setSelectedId]=useState("OP-102");
-  const [view,setView]=useState<"board"|"list">("board");
-  const [notice,setNotice]=useState("");
-  const task=tasks.find(item=>item.id===selectedId)!;
-  const completed=tasks.filter(item=>item.stage===2).length;
-  function advance(){
-    if(task.stage===2)return;
-    setTasks(old=>old.map(item=>item.id===selectedId?{...item,stage:Math.min(2,item.stage+1)}:item));
-    setNotice(task.title+" moved to "+stages[task.stage+1]+".");
+export default function WebApplicationsHero() {
+  const section = useRef<HTMLElement>(null);
+  const [example, setExample] = useState(0);
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [view, setView] = useState<"workflow" | "activity">("workflow");
+  const [announcement, setAnnouncement] = useState("");
+  const app = examples[example];
+  const complete = step === 3;
+
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const preferences = () =>
+      setPlaying(
+        !media.matches && document.documentElement.dataset.motion !== "off",
+      );
+    preferences();
+    media.addEventListener("change", preferences);
+    const motion = new MutationObserver(preferences);
+    motion.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-motion"],
+    });
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0 },
+    );
+    if (section.current) observer.observe(section.current);
+    const visibility = () => setVisible(!document.hidden);
+    visibility();
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      media.removeEventListener("change", preferences);
+      motion.disconnect();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !inView || !visible) return;
+    const timer = window.setInterval(
+      () => setStep((current) => (current + 1) % 4),
+      2400,
+    );
+    return () => window.clearInterval(timer);
+  }, [playing, inView, visible, example]);
+
+  function choose(index: number) {
+    setExample(index);
+    setStep(0);
+    setPlaying(false);
+    setAnnouncement(`${examples[index].name} sample selected.`);
   }
-  function reset(){setTasks(initial());setSelectedId("OP-102");setNotice("Demo workspace reset.");}
-  function choose(id:string){setSelectedId(id);setNotice("");}
-  return <section className={styles.hero} aria-labelledby="web-app-hero-title">
-    <div className={styles.container}>
-      <div className={styles.topLine}><Link href="/services" className={styles.back}>← All expertise</Link><span>03 / WEB APPLICATIONS</span></div>
-      <div className={styles.layout}>
-        <div className={styles.intro}>
-          <span className={styles.kicker}><i/> CUSTOM WEB APPLICATIONS</span>
-          <h1 id="web-app-hero-title">The tools your<br className={styles.desktopBreak}/> business <em>runs on.</em></h1>
-          <p>From a first SaaS release to a fully connected business platform, we build web applications that make everyday work simpler.</p>
-          <div className={styles.actions}><Link className={styles.primary} href="/contact?service=web-applications">Build your application <ArrowUpRight size={19}/></Link><a href="#application-explorer" className={styles.secondary}>Explore what we build <ArrowRight size={16}/></a></div>
-          <div className={styles.scope}><span><Layers3 size={17}/> SaaS products</span><span><PanelTop size={17}/> Business dashboards</span><span><Users size={17}/> Customer portals</span></div>
+  function advance() {
+    const next = complete ? 0 : step + 1;
+    setPlaying(false);
+    setStep(next);
+    setAnnouncement(complete ? "Sample restarted." : app.events[next]);
+  }
+  function reset() {
+    setPlaying(false);
+    setStep(0);
+    setAnnouncement("Sample reset to the first step.");
+  }
+  return (
+    <section
+      ref={section}
+      className={styles.hero}
+      aria-labelledby="web-app-hero-title"
+      data-step={step}
+      data-playing={playing}
+    >
+      <div className={styles.ambient} aria-hidden="true" />
+      <div className={styles.container}>
+        <div className={styles.topline}>
+          <Link href="/services">← All expertise</Link>
+          <span>WEB APPLICATION DEVELOPMENT</span>
         </div>
-        <div className={styles.showcase}>
-          <div className={styles.demoCaption}><span><i/> INTERACTIVE PRODUCT PREVIEW</span><span>01 / WORKFLOW MANAGEMENT</span></div>
-          <div className={styles.workspace}>
-            <header className={styles.windowBar}><div><i/><i/><i/></div><span>workspace / operations</span><small>DEMO</small></header>
-            <div className={styles.app}>
-              <div className={styles.appHeader}><div className={styles.identity}><span><Workflow size={21}/></span><div><strong>Assembly</strong><small>Operations workspace</small></div></div><div className={styles.avatars} aria-label="Three sample team members"><span>AM</span><span>JR</span><span>SK</span></div></div>
-              <div className={styles.appTitle}><div><span>WORKSPACE / PROJECTS</span><h2>Team workflow</h2><p>Manage the work that keeps your business moving.</p></div><div className={styles.completion}><b>{completed}/{tasks.length}</b><small>completed</small><div><i style={{width:completed/tasks.length*100+"%"}}/></div></div></div>
-              <div className={styles.toolbar}><div className={styles.views} role="group" aria-label="Workspace view"><button type="button" aria-pressed={view==="board"} onClick={()=>setView("board")}>Board</button><button type="button" aria-pressed={view==="list"} onClick={()=>setView("list")}>List</button></div><button className={styles.reset} type="button" onClick={reset}>↺ Reset demo</button></div>
-              {view==="board"?<div className={styles.board}>{stages.map((name,index)=><div className={styles.column} key={name}><div className={styles.columnTitle}><i data-stage={index}/><strong>{name}</strong><span>{tasks.filter(item=>item.stage===index).length}</span></div><div className={styles.cards}>{tasks.filter(item=>item.stage===index).map(item=><button className={styles.task} type="button" key={item.id} aria-pressed={selectedId===item.id} onClick={()=>choose(item.id)}><small>{item.id}</small><strong>{item.title}</strong><div><span>{item.area}</span><b>{item.owner}</b></div></button>)}{!tasks.some(item=>item.stage===index)&&<div className={styles.empty}>No tasks</div>}</div></div>)}</div>:<div className={styles.list}>{tasks.map(item=><button key={item.id} type="button" aria-pressed={selectedId===item.id} onClick={()=>choose(item.id)}><span><small>{item.id}</small><strong>{item.title}</strong></span><span className={styles.listStatus}><i data-stage={item.stage}/>{stages[item.stage]}</span><b>{item.owner}</b></button>)}</div>}
-              <div className={styles.inspector}><div><small>SELECTED TASK · {task.id}</small><strong>{task.title}</strong><span><i data-stage={task.stage}/>{stages[task.stage]}</span></div><button type="button" disabled={task.stage===2} onClick={advance}>{task.stage===2?<><Check size={15}/> Completed</>:<>Move to {stages[task.stage+1]} <ArrowRight size={15}/></>}</button></div>
-            </div>
-            <footer className={styles.windowFoot}><span><i/> {notice||"Select a task and move it through the workflow."}</span><span>SAMPLE DATA</span></footer>
+        <div className={styles.heading}>
+          <div>
+            <span className={styles.eyebrow}>LESS FRICTION. MORE FORWARD.</span>
+            <h1 id="web-app-hero-title">
+              Built around
+              <br />
+              <em>how you work.</em>
+            </h1>
           </div>
-          <div className={styles.underDemo}><span>Real interactions. A simulated workspace.</span><span>TRY IT YOURSELF ↑</span></div>
-          <span className={styles.srOnly} aria-live="polite">{notice}</span>
+          <div className={styles.intro}>
+            <p>
+              Custom dashboards, customer portals and SaaS products that bring
+              your people, data and everyday work together.
+            </p>
+            <div className={styles.actions}>
+              <Link
+                className={styles.primary}
+                href="/contact?service=web-applications"
+              >
+                Let’s build your application <ArrowUpRight size={18} />
+              </Link>
+              <a className={styles.secondary} href="#application-explorer">
+                Explore the possibilities <ArrowDown size={15} />
+              </a>
+            </div>
+          </div>
         </div>
+        <div className={styles.product}>
+          <div className={styles.browser}>
+            <span>
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>
+              <LockKeyhole size={10} /> relay.workspace / overview
+            </span>
+            <span>INTERACTIVE CONCEPT</span>
+          </div>
+          <div className={styles.workspace}>
+            <aside
+              className={styles.sidebar}
+              aria-label="Hero sample navigation"
+            >
+              <div className={styles.brand}>
+                <span>
+                  <Workflow size={20} />
+                </span>
+                <strong>
+                  relay<span>®</span>
+                </strong>
+              </div>
+              <span className={styles.navLabel}>WORKSPACE</span>
+              <button
+                type="button"
+                aria-pressed={view === "workflow"}
+                onClick={() => setView("workflow")}
+              >
+                <LayoutDashboard size={15} /> Overview
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === "activity"}
+                onClick={() => setView("activity")}
+              >
+                <CircleDot size={15} /> Activity <span>{step + 1}</span>
+              </button>
+              <div className={styles.sideBottom}>
+                <ShieldCheck size={17} />
+                <div>
+                  <strong>Made for your team</strong>
+                  <span>Roles. Access. Clarity.</span>
+                </div>
+              </div>
+            </aside>
+            <div className={styles.main}>
+              <header className={styles.appHeader}>
+                <div>
+                  <span>
+                    Your workspace <ChevronRight size={11} /> Overview
+                  </span>
+                  <h2>Good work. In motion.</h2>
+                </div>
+                <div className={styles.previewControls}>
+                  <button
+                    type="button"
+                    onClick={reset}
+                    aria-label="Reset hero sample"
+                  >
+                    <RotateCcw size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={
+                      playing ? "Pause hero animation" : "Play hero animation"
+                    }
+                    onClick={() => setPlaying(!playing)}
+                  >
+                    {playing ? <Pause size={15} /> : <Play size={15} />}
+                  </button>
+                  <span className={styles.profile}>MC</span>
+                </div>
+              </header>
+              <div
+                className={styles.examples}
+                role="group"
+                aria-label="Choose a hero workflow"
+              >
+                {examples.map((item, index) => (
+                  <button
+                    type="button"
+                    key={item.name}
+                    aria-pressed={example === index}
+                    onClick={() => choose(index)}
+                  >
+                    <item.icon size={14} />
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+              <div className={styles.content}>
+                <div className={styles.request}>
+                  <div className={styles.requestTop}>
+                    <span>{app.category}</span>
+                    <span className={styles.status} data-complete={complete}>
+                      <i />
+                      {app.statuses[step]}
+                    </span>
+                  </div>
+                  <div className={styles.requestTitle}>
+                    <span className={styles.requestIcon}>
+                      <app.icon size={23} />
+                    </span>
+                    <div>
+                      <h3>{app.title}</h3>
+                      <p>{app.subtitle}</p>
+                    </div>
+                  </div>
+                  {view === "workflow" ? (
+                    <>
+                      <div
+                        className={styles.journey}
+                        role="group"
+                        aria-label="Sample workflow steps"
+                      >
+                        <div className={styles.track} aria-hidden="true">
+                          <i style={{ width: `${(step / 3) * 100}%` }} />
+                        </div>
+                        {app.steps.map((name, index) => {
+                          const Icon = stepIcons[index];
+                          return (
+                            <button
+                              type="button"
+                              key={name}
+                              data-state={
+                                index < step
+                                  ? "done"
+                                  : index === step
+                                    ? "active"
+                                    : "next"
+                              }
+                              aria-pressed={step === index}
+                              aria-label={`Preview ${name} step`}
+                              onClick={() => {
+                                setStep(index);
+                                setPlaying(false);
+                                setAnnouncement(app.events[index]);
+                              }}
+                            >
+                              <span>
+                                {index < step ? (
+                                  <Check size={16} />
+                                ) : (
+                                  <Icon size={17} />
+                                )}
+                              </span>
+                              <strong>{name}</strong>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <div className={styles.progressSummary}>
+                        <span>{step + 1} of 4 steps</span>
+                        <span>
+                          {complete
+                            ? "Workflow complete"
+                            : "Moving the right work forward"}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className={styles.activityView}>
+                      {app.events.slice(0, step + 1).map((event, index) => (
+                        <div key={event}>
+                          <span>
+                            <Check size={13} />
+                          </span>
+                          <p>{event}</p>
+                          <small>
+                            {index === step ? "Just now" : "Earlier"}
+                          </small>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div className={styles.requestBottom}>
+                    <div className={styles.owner}>
+                      <span>{app.initials}</span>
+                      <div>
+                        <strong>{app.person}</strong>
+                        <small>{app.assignment}</small>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className={styles.advance}
+                      onClick={advance}
+                    >
+                      {app.actions[step]}
+                      {complete ? (
+                        <RotateCcw size={14} />
+                      ) : (
+                        <ArrowRight size={15} />
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <aside
+                  className={styles.feed}
+                  aria-label="Sample workflow activity"
+                >
+                  <div className={styles.feedHeading}>
+                    <span>
+                      <span className={styles.liveDot} /> Live activity
+                    </span>
+                    <Bell size={14} />
+                  </div>
+                  <div className={styles.feedEntries}>
+                    {app.events
+                      .slice(0, step + 1)
+                      .reverse()
+                      .map((event, index) => (
+                        <div
+                          key={`${example}-${event}`}
+                          className={styles.feedItem}
+                        >
+                          <span>
+                            {index === 0 && !complete ? (
+                              <CircleDot size={14} />
+                            ) : (
+                              <Check size={13} />
+                            )}
+                          </span>
+                          <div>
+                            <p>{event}</p>
+                            <small>
+                              {index === 0
+                                ? "Just now"
+                                : "Earlier in this workflow"}
+                            </small>
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                  <div className={styles.outcome} data-complete={complete}>
+                    <span>
+                      {complete ? (
+                        <CheckCheck size={22} />
+                      ) : (
+                        <Settings2 size={22} />
+                      )}
+                    </span>
+                    <strong>
+                      {complete ? app.outcome : "Everything, connected."}
+                    </strong>
+                    <p>
+                      {complete
+                        ? "A finished flow. A simpler working day."
+                        : "One place for the people, permissions and steps that matter."}
+                    </p>
+                  </div>
+                </aside>
+              </div>
+              <div className={styles.appFooter}>
+                <span>
+                  <i />{" "}
+                  {playing
+                    ? "Workflow preview is running"
+                    : "You’re in control · try a step above"}
+                </span>
+                <span>Sample data · nothing is submitted</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={styles.caption}>
+          <span>
+            <Sparkles size={14} /> A small glimpse of what we can build
+            together.
+          </span>
+          <span>
+            SELECT A WORKFLOW. MAKE IT MOVE. <ArrowUpRight size={12} />
+          </span>
+        </div>
+        <span className={styles.srOnly} aria-live="polite">
+          {announcement}
+        </span>
       </div>
-    </div>
-  </section>;
+    </section>
+  );
 }
