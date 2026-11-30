@@ -3,24 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCheck,
-  ChevronRight, CircleCheck, Code2, Database, FileCheck2, GitBranch,
-  Layers3, LifeBuoy, LockKeyhole, Pause, Play, Plus, Rocket, Search,
-  Settings2, ShieldCheck, Sparkles, Target, Terminal, Workflow, Wrench,
+  Activity, AppWindow, Bell, Blocks, Check, CheckCheck, CircleCheck,
+  Code2, Database, FileCheck2, GitBranch, Layers3, LifeBuoy,
+  LockKeyhole, Network, Pause, Play, Plus, RefreshCw, Rocket,
+  Search, Settings2, ShieldCheck, Target, Users, Workflow, Wrench,
 } from "lucide-react";
 import styles from "./software-development-page.module.css";
 
-const delivery = [
-  { title: "Build", icon: Code2, label: "01 / MAKE IT WORK", headline: "Your workflow, translated into software.", copy: "Small, reviewable releases turn your business requirements into working features.", status: "Compiling your next idea" },
-  { title: "Validate", icon: ShieldCheck, label: "02 / MAKE IT RELIABLE", headline: "Test the journeys that matter.", copy: "Check business rules, permissions and connected systems before a release.", status: "Checking the important details" },
-  { title: "Release", icon: Rocket, label: "03 / MAKE IT USEFUL", headline: "Ready for your team’s next move.", copy: "A planned rollout, clear documentation and an agreed path for what comes next.", status: "Preparing a thoughtful handover" },
-];
-const capabilities = [
-  { icon: Layers3, title: "Custom business software", copy: "Bring your everyday operations into one system, shaped around the way your team actually works.", tags: ["Internal tools", "CRM & operations", "Role-based portals"] },
-  { icon: Workflow, title: "Workflow automation", copy: "Connect the repeatable steps. Give your people more time for the work that needs a human touch.", tags: ["Approvals", "Scheduled tasks", "Notifications"] },
-  { icon: Database, title: "Systems that connect", copy: "Help your software share information with the tools you already use, through planned integrations.", tags: ["APIs & webhooks", "Data synchronisation", "Third-party tools"] },
-  { icon: Wrench, title: "Legacy modernisation", copy: "Improve an existing system with a practical plan for its code, data and the people who depend on it.", tags: ["System reviews", "Migration planning", "Incremental upgrades"] },
-];
 const lifecycle = [
   { title: "Planning", short: "Plan", icon: Target, question: "Start with the right problem.", copy: "We explore how your business operates, who will use the software and what a useful first release should achieve.", deliverables: ["Business goals and success criteria", "Initial scope and priorities", "Risks, constraints and release direction"], outcome: "A shared project direction", artifact: "PROJECT BRIEF", note: "What should this software make easier?" },
   { title: "Requirements", short: "Define", icon: Search, question: "Make the essentials clear.", copy: "Turn conversations into specific workflows, business rules and acceptance criteria, so everyone knows what we are building.", deliverables: ["User journeys and business rules", "Feature backlog and acceptance criteria", "Integration and data requirements"], outcome: "An agreed set of requirements", artifact: "REQUIREMENTS MAP", note: "Who needs to do what, and why?" },
@@ -30,22 +19,6 @@ const lifecycle = [
   { title: "Deployment", short: "Launch", icon: Rocket, question: "Make the move with a plan.", copy: "Prepare the target environment, data migration and release steps. Agree checks and a rollback approach before rollout.", deliverables: ["Environment and release configuration", "Migration and rollback planning", "Launch checks and handover guidance"], outcome: "A coordinated production rollout", artifact: "RELEASE CHECKLIST", note: "Ready for the real world." },
   { title: "Maintenance", short: "Evolve", icon: LifeBuoy, question: "Keep the software moving forward.", copy: "Use real feedback to guide improvements. Maintenance, updates and ongoing support are scoped around your system and team.", deliverables: ["Agreed support and maintenance scope", "Issue review and dependency updates", "A prioritised improvement backlog"], outcome: "A practical plan for the next release", artifact: "EVOLUTION BACKLOG", note: "Learn from use. Plan the next iteration." },
 ];
-const stack = [
-  ["TypeScript", "Language", "/icons/web-applications/typescript.svg"],
-  ["PHP", "Backend", "/icons/web-applications/php.svg"],
-  ["Laravel", "Framework", "/icons/web-development/laravel.svg"],
-  ["Python", "Backend", "/icons/web-applications/python.svg"],
-  ["Node.js", "Runtime", "/icons/web-applications/nodejs.svg"],
-  ["PostgreSQL", "Database", "/icons/web-applications/postgresql.svg"],
-  ["MySQL", "Database", "/icons/web-applications/mysql.svg"],
-  ["MongoDB", "Database", "/icons/web-applications/mongodb.svg"],
-];
-const foundations = [
-  { icon: LockKeyhole, title: "Considered security", copy: "Access rules, validation and data handling considered from the start." },
-  { icon: GitBranch, title: "Room to evolve", copy: "Clear structure and deliberate architecture for future changes." },
-  { icon: CheckCheck, title: "Quality at each step", copy: "Reviews and checks throughout the work, with agreed acceptance criteria." },
-  { icon: FileCheck2, title: "A useful handover", copy: "Documentation and guidance your team can use after launch." },
-];
 const faqs = [
   ["Can we start with a smaller first release?", "Yes. We can prioritise the most valuable workflows for an initial release, then plan further features around feedback and your business priorities."],
   ["Can you work with our existing software?", "Yes. We begin with a review of the code, dependencies, data and current workflows. That helps us propose improvements and a realistic migration approach."],
@@ -54,129 +27,171 @@ const faqs = [
   ["What happens after launch?", "We can agree maintenance and support around your software, hosting environment and team. New features and improvements can be prioritised as the product evolves."],
 ];
 
-// Both animated previews pause offscreen, in background tabs and for motion preferences.
-function useCycle(length: number, delay: number) {
+
+const services = [
+  { icon: AppWindow, title: "Your business. One connected workspace.", name: "Custom business software", copy: "Bring scattered processes into a system that fits your people, roles and everyday work.", examples: "Operations tools · CRM systems · Team portals", visual: "workspace" },
+  { icon: Workflow, title: "Give repetitive work a better workflow.", name: "Process automation", copy: "Connect requests, reviews and routine tasks, so your team can focus on the decisions that matter.", examples: "Approvals · Notifications · Scheduled tasks", visual: "automation" },
+  { icon: Network, title: "Make your tools work together.", name: "APIs & integrations", copy: "Move information between your existing tools through carefully planned APIs and integrations.", examples: "Connected platforms · Data sync · Webhooks", visual: "integrations" },
+  { icon: Wrench, title: "Move forward without starting over.", name: "Software modernisation", copy: "Review what you have, improve what matters and plan a practical path from legacy code to a healthier system.", examples: "System audits · Refactoring · Data migration", visual: "modernisation" },
+];
+const technologies = [
+  { name: "React", category: "Interface", logo: "/icons/web-development/react.svg" },
+  { name: "Next.js", category: "Interface", logo: "/icons/web-development/nextdotjs.svg" },
+  { name: "TypeScript", category: "Interface", logo: "/icons/web-applications/typescript.svg" },
+  { name: "PHP", category: "Application", logo: "/icons/web-applications/php.svg" },
+  { name: "Laravel", category: "Application", logo: "/icons/web-development/laravel.svg" },
+  { name: "Python", category: "Application", logo: "/icons/web-applications/python.svg" },
+  { name: "Node.js", category: "Application", logo: "/icons/web-applications/nodejs.svg" },
+  { name: "PostgreSQL", category: "Database", logo: "/icons/web-applications/postgresql.svg" },
+  { name: "MySQL", category: "Database", logo: "/icons/web-applications/mysql.svg" },
+  { name: "MongoDB", category: "Database", logo: "/icons/web-applications/mongodb.svg" },
+];
+const requests = ["New team access", "Purchase request", "Content approval"];
+
+function useMotionPreference() {
+  const [allowed, setAllowed] = useState(false);
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setAllowed(!media.matches && document.documentElement.dataset.motion !== "off");
+    update();
+    media.addEventListener("change", update);
+    const observer = new MutationObserver(update);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+    return () => { media.removeEventListener("change", update); observer.disconnect(); };
+  }, []);
+  return allowed;
+}
+
+function useLifecycleCycle(motionAllowed: boolean) {
   const ref = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [inView, setInView] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [motionAllowed, setMotionAllowed] = useState(false);
+  useEffect(() => setPlaying(motionAllowed), [motionAllowed]);
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const preference = () => {
-      const allowed = !media.matches && document.documentElement.dataset.motion !== "off";
-      setMotionAllowed(allowed);
-      setPlaying(allowed);
-    };
-    const visibility = () => setVisible(!document.hidden);
-    preference();
-    visibility();
-    media.addEventListener("change", preference);
-    const observer = new MutationObserver(preference);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
-    document.addEventListener("visibilitychange", visibility);
-    return () => { media.removeEventListener("change", preference); observer.disconnect(); document.removeEventListener("visibilitychange", visibility); };
-  }, []);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.15 });
     if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    const onVisibility = () => setVisible(!document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", onVisibility); };
   }, []);
+  const running = motionAllowed && playing && visible && inView;
   useEffect(() => {
-    if (!playing || !inView || !visible || !motionAllowed) return;
-    const timer = window.setInterval(() => setIndex(current => (current + 1) % length), delay);
+    if (!running) return;
+    const timer = window.setInterval(() => setIndex(current => (current + 1) % lifecycle.length), 6500);
     return () => window.clearInterval(timer);
-  }, [playing, inView, visible, motionAllowed, length, delay]);
-  return { ref, index, playing, motionAllowed, select: (next: number) => { setIndex((next + length) % length); setPlaying(false); }, toggle: () => setPlaying(current => !current) };
+  }, [running]);
+  return { ref, index, playing, running, select(next: number) { setIndex((next + lifecycle.length) % lifecycle.length); setPlaying(false); }, toggle() { setPlaying(current => !current); } };
 }
 
-function DeliveryPreview() {
-  const cycle = useCycle(delivery.length, 3400);
-  const current = delivery[cycle.index];
-  return <div ref={cycle.ref} className={styles.workbench} data-stage={cycle.index} data-playing={cycle.playing} data-motion={cycle.motionAllowed ? "on" : "off"}>
-    <div className={styles.workbenchTop}><span><i /> THE DELIVERY WORKBENCH</span><span className={styles.sample}>INTERACTIVE DEMO</span></div>
-    <div className={styles.deliveryTabs} role="group" aria-label="Software delivery preview">
-      {delivery.map((step, index) => <button key={step.title} type="button" aria-pressed={cycle.index === index} onClick={() => cycle.select(index)}><span><step.icon size={18} /></span><strong>{step.title}</strong><ChevronRight size={14} /></button>)}
+function OperationsDemo({ motionAllowed }: { motionAllowed: boolean }) {
+  const [approved, setApproved] = useState(0);
+  const [tab, setTab] = useState("Requests");
+  const [animate, setAnimate] = useState(true);
+  const [feedback, setFeedback] = useState("");
+  function approve() {
+    if (approved === requests.length) {
+      setApproved(0);
+      setFeedback("Demo reset. Three requests are ready for review.");
+    } else {
+      setFeedback(`${requests[approved]} approved in this demo. ${requests.length - approved - 1} requests remaining.`);
+      setApproved(current => current + 1);
+    }
+  }
+  return <div className={styles.heroVisual} data-animate={animate && motionAllowed}>
+    <div className={styles.visualHalo} aria-hidden="true" />
+    <svg className={styles.connections} viewBox="0 0 600 570" fill="none" aria-hidden="true"><path d="M20 170H140Q180 170 180 130V35H500M90 540V450Q90 420 130 420H540V150H590" /><path className={styles.signal} d="M20 170H140Q180 170 180 130V35H500M90 540V450Q90 420 130 420H540V150H590" /></svg>
+    <div className={styles.integrationBadge}><Network size={20} /><span>Your tools. Connected.</span></div>
+    <div className={styles.applicationStack}>
+      <div className={styles.dataPlate} aria-hidden="true"><Database size={17} /><span>STRUCTURED DATA</span><span>● ● ●</span></div>
+      <div className={styles.logicPlate} aria-hidden="true"><Workflow size={17} /><span>YOUR BUSINESS LOGIC</span><Blocks size={17} /></div>
+      <div className={styles.demoWindow}>
+        <div className={styles.demoBar}><span><Blocks size={20} /> orbit<span className={styles.productDot}>.</span></span><span>EXAMPLE WORKSPACE</span><span className={styles.avatar}>A</span></div>
+        <div className={styles.demoBody}>
+          <div className={styles.demoTitle}><div><span>LET’S MAKE WORK FLOW</span><h3>Team workspace</h3></div><Bell size={19} /></div>
+          <div className={styles.demoTabs} role="group" aria-label="Example workspace view">{["Requests", "Activity"].map(item => <button type="button" key={item} aria-pressed={tab === item} onClick={() => setTab(item)}>{item}</button>)}<span>Interactive preview</span></div>
+          <div className={styles.demoRequests}>
+            {tab === "Requests" ? requests.map((request, index) => <div className={styles.requestRow} key={request} data-approved={index < approved}><span>{index < approved ? <Check size={18} /> : <FileCheck2 size={18} />}</span><div><strong>{request}</strong><small>{index < approved ? "Approved in demo" : "Ready for your review"}</small></div><span className={styles.requestState}>{index < approved ? "Done" : "Pending"}</span></div>) : <div className={styles.activityList}><span><Activity size={18} /> Workspace activity</span>{approved === 0 ? <p>No approvals yet. Try approving a request to see this workflow in action.</p> : requests.slice(0, approved).map(request => <p key={request}><CircleCheck size={16} />{request} approved</p>)}</div>}
+          </div>
+          <div className={styles.demoAction}><span><strong>{approved}</strong> / 3 approved</span><button type="button" onClick={approve}>{approved === 3 ? <RefreshCw size={15} /> : <Check size={15} />}{approved === 3 ? "Reset demo" : "Approve next request"}</button></div>
+          <div className={styles.demoProgress} aria-hidden="true"><span style={{ width: `${approved / 3 * 100}%` }} /></div>
+        </div>
+      </div>
     </div>
-    <div className={styles.previewStage} key={cycle.index}>
-      <div className={styles.previewHeader}><span><Terminal size={14} /> workflow / {current.title.toLowerCase()}</span><span className={styles.previewDots}><i /><i /><i /></span></div>
-      {cycle.index === 0 && <div className={styles.buildScene}>
-        <div className={styles.code}><span><b>01</b> <em>const</em> workflow = &#123;</span><span><b>02</b> &nbsp;name: <i>&quot;Your next idea&quot;</i>,</span><span><b>03</b> &nbsp;steps: [</span><span><b>04</b> &nbsp;&nbsp;<i>&quot;Request&quot;</i>,</span><span><b>05</b> &nbsp;&nbsp;<i>&quot;Review&quot;</i>,</span><span><b>06</b> &nbsp;&nbsp;<i>&quot;Approve&quot;</i></span><span><b>07</b> &nbsp;]</span><span><b>08</b> &#125;; <span className={styles.cursor}>▍</span></span></div>
-        <div className={styles.moduleCards}><small>BUSINESS LOGIC</small><span><Workflow size={17} /> Workflows <Check size={14} /></span><span><LockKeyhole size={17} /> Permissions <Check size={14} /></span><span><Database size={17} /> Data layer <Check size={14} /></span></div>
-      </div>}
-      {cycle.index === 1 && <div className={styles.testScene}><div className={styles.testRing}><ShieldCheck size={41} /><span>Review<br /><strong>the essentials</strong></span></div><div className={styles.testChecks}>{["Business rules", "Role permissions", "Connected systems", "User acceptance"].map((text, index) => <span key={text} style={{ "--i": index } as CSSProperties}><CircleCheck size={17} />{text}<small>CHECK</small></span>)}</div></div>}
-      {cycle.index === 2 && <div className={styles.releaseScene}><div className={styles.releaseBanner}><span><Sparkles size={17} /> A working idea.</span><Rocket size={29} /></div><div className={styles.releaseBoard}>{["Request", "Review", "Approve"].map((text, index) => <div key={text}><small>0{index + 1}</small><span className={styles.taskCard}><Check size={15} />{text}<i /></span><span className={styles.taskSkeleton} /></div>)}</div><div className={styles.releaseNote}><CircleCheck size={15} /> Sample approval workflow · ready for a team review</div></div>}
-    </div>
-    <div className={styles.previewCaption}><span className={styles.eyebrow}>{current.label}</span><h3>{current.headline}</h3><p>{current.copy}</p></div>
-    <div className={styles.workbenchFoot}><span><i />{current.status}</span>{cycle.motionAllowed ? <button type="button" onClick={cycle.toggle} aria-label={cycle.playing ? "Pause delivery animation" : "Play delivery animation"}>{cycle.playing ? <Pause size={13} /> : <Play size={13} />}{cycle.playing ? "Pause" : "Play"}</button> : <span>Explore each stage ↑</span>}</div>
+    <div className={styles.qualityBadge}><ShieldCheck size={22} /><div><strong>Designed around people.</strong><span>Connected at every layer.</span></div></div>
+    <div className={styles.visualFoot}><p>This is a sample workflow. Give it a try.</p>{motionAllowed && <button type="button" onClick={() => setAnimate(current => !current)} aria-label={animate ? "Pause hero animation" : "Play hero animation"}>{animate ? <Pause size={15} /> : <Play size={15} />}<span>{animate ? "Pause motion" : "Play motion"}</span></button>}</div>
+    <span className={styles.srOnly} role="status">{feedback}</span>
   </div>;
 }
 
-function LifecycleExplorer() {
-  const cycle = useCycle(lifecycle.length, 5500);
+function ServiceArt({ type }: { type: string }) {
+  return <div className={styles.serviceArt} data-art={type} aria-hidden="true">
+    {type === "workspace" && <><span><AppWindow size={21} /></span><div className={styles.miniWorkspace}><i /><i /><i /><i /></div></>}
+    {type === "automation" && <><span><FileCheck2 size={19} /></span><i /><span><Settings2 size={21} /></span><i /><span><Check size={21} /></span></>}
+    {type === "integrations" && <><span><Database size={20} /></span><i /><span><Network size={26} /></span><i /><span><AppWindow size={21} /></span></>}
+    {type === "modernisation" && <><div className={styles.oldSystem}><i /><i /><i /></div><span className={styles.upgrade}><RefreshCw size={20} /></span><div className={styles.newSystem}><i /><i /><i /></div></>}
+  </div>;
+}
+
+function StageArtifact({ index }: { index: number }) {
+  return <div className={styles.artifactPreview} key={index}>
+    <div className={styles.artifactHeader}><span><Blocks size={18} /> PROJECT SPACE</span><span>SDLC / {lifecycle[index].title}</span></div>
+    {index === 0 && <div className={styles.briefArt}><span className={styles.artLabel}>THE PROJECT BRIEF</span><strong>A clearer direction.</strong><p>What are we solving?</p><div><Target size={18} /><span>Goals & priorities</span><Check size={16} /></div><div><Users size={18} /><span>People & processes</span><Check size={16} /></div><div><Layers3 size={18} /><span>A focused first release</span><Check size={16} /></div></div>}
+    {index === 1 && <div className={styles.requirementsArt}><span className={styles.artLabel}>THE REQUIREMENTS MAP</span><strong>Clarity before code.</strong>{["Users can submit a request", "Managers can review it", "Teams can track progress"].map(text => <div key={text}><CircleCheck size={18} /><span>{text}</span></div>)}<span className={styles.artChip}>Agreed acceptance criteria</span></div>}
+    {index === 2 && <div className={styles.designArt}><span className={styles.artLabel}>THE SYSTEM BLUEPRINT</span><div className={styles.wireframe}><aside><i /><i /><i /></aside><div><span /><div><i /><i /><i /></div><p /><p /><p /></div></div><div className={styles.designLayers}><span>Experience</span><span>Logic</span><span>Data</span></div></div>}
+    {index === 3 && <div className={styles.codeArt}><span className={styles.artLabel}>THE WORKING INCREMENT</span><pre><code><span>function</span> buildYourNextIdea() &#123;{"\n"}  <span>return</span> &#123;{"\n"}    people: <i>"at the centre"</i>,{"\n"}    workflow: <i>"connected"</i>,{"\n"}    readyFor: <i>"your feedback"</i>{"\n"}  &#125;;{"\n"}&#125;</code></pre><div><GitBranch size={17} /> Build · Review · Refine</div></div>}
+    {index === 4 && <div className={styles.testingArt}><div className={styles.testSeal}><ShieldCheck size={38} /></div><span className={styles.artLabel}>THE VALIDATION REPORT</span><strong>Test the details.</strong><div>{["Core workflows", "Permissions", "Integrations", "User acceptance"].map(text => <span key={text}><CircleCheck size={16} />{text}</span>)}</div></div>}
+    {index === 5 && <div className={styles.deploymentArt}><span className={styles.artLabel}>THE RELEASE PLAN</span><strong>A considered launch.</strong><div><span><Code2 size={25} />Build</span><i /><span><ShieldCheck size={25} />Review</span><i /><span><Rocket size={25} />Release</span></div><p>Environment checks. Migration plan. Handover.</p></div>}
+    {index === 6 && <div className={styles.maintenanceArt}><span className={styles.artLabel}>THE EVOLUTION BACKLOG</span><strong>Better with every iteration.</strong>{[{ icon: LifeBuoy, text: "Review real feedback" }, { icon: Wrench, text: "Maintain & update" }, { icon: Plus, text: "Plan the next improvement" }].map(item => <div key={item.text}><item.icon size={19} /><span>{item.text}</span></div>)}</div>}
+    <div className={styles.artifactFooter}><FileCheck2 size={17} /><span>{lifecycle[index].outcome}</span></div>
+  </div>;
+}
+
+function LifecycleExplorer({ motionAllowed }: { motionAllowed: boolean }) {
+  const cycle = useLifecycleCycle(motionAllowed);
   const current = lifecycle[cycle.index];
-  const StageIcon = current.icon;
-  const stageButtons = useRef<(HTMLButtonElement | null)[]>([]);
-  return <div className={styles.lifecycleExplorer} ref={cycle.ref} data-stage={cycle.index} data-playing={cycle.playing} data-motion={cycle.motionAllowed ? "on" : "off"}>
-    <div className={styles.orbitSide}>
-      <div className={styles.orbit}>
-        <svg className={styles.orbitLines} viewBox="0 0 480 480" fill="none" aria-hidden="true"><circle cx="240" cy="240" r="171" stroke="currentColor" strokeWidth="1" /><circle cx="240" cy="240" r="127" stroke="currentColor" strokeDasharray="2 7" /><circle className={styles.orbitProgress} cx="240" cy="240" r="171" pathLength="100" strokeWidth="2" strokeDasharray={`${(cycle.index + 1) / 7 * 100} 100`} transform="rotate(-90 240 240)" /><path d="M220 33h40M240 13v40M220 447h40M240 427v40" stroke="currentColor" /></svg>
-        <div className={styles.orbitCenter} key={cycle.index}><span>THE DEVELOPMENT CYCLE</span><div><StageIcon size={33} /></div><strong>{current.title}</strong><small>0{cycle.index + 1} <i>/</i> 07</small></div>
-        <div role="group" aria-label="SDLC stages" className={styles.orbitNodes}>
-          {lifecycle.map((step, index) => {
-            const angle = (index / 7) * Math.PI * 2 - Math.PI / 2;
-            return <button ref={element => { stageButtons.current[index] = element; }} key={step.title} type="button" aria-label={`${index + 1}. ${step.title}`} aria-pressed={cycle.index === index} aria-controls="sdlc-detail" onClick={() => cycle.select(index)} onKeyDown={event => {
-              let next: number | undefined;
-              if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % 7;
-              if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index + 6) % 7;
-              if (event.key === "Home") next = 0;
-              if (event.key === "End") next = 6;
-              if (next !== undefined) { event.preventDefault(); cycle.select(next); stageButtons.current[next]?.focus(); }
-            }} style={{ left: `${50 + Math.cos(angle) * 35.6}%`, top: `${50 + Math.sin(angle) * 35.6}%` }}><span><step.icon size={21} /><small>0{index + 1}</small></span><strong>{step.short}</strong></button>;
-          })}
-        </div>
-      </div>
-      <div className={styles.orbitFooter}><span><i /> Click a stage to explore</span><span>Feedback feeds the next iteration <GitBranch size={14} /></span></div>
+  const rail = useRef<HTMLDivElement>(null);
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => {
+    const track = rail.current, button = buttons.current[cycle.index];
+    if (track && button) track.scrollTo({ left: button.offsetLeft - (track.clientWidth - button.clientWidth) / 2, behavior: motionAllowed ? "smooth" : "instant" });
+  }, [cycle.index, motionAllowed]);
+  return <div ref={cycle.ref} className={styles.lifecycleExplorer} data-stage={cycle.index} data-playing={cycle.playing} data-running={cycle.running}>
+    <div className={styles.stageRail} ref={rail} role="group" aria-label="Software development life cycle stages">
+      {lifecycle.map((step, index) => <button ref={el => { buttons.current[index] = el; }} type="button" key={step.title} aria-pressed={index === cycle.index} aria-controls="software-stage-detail" onClick={() => cycle.select(index)} onKeyDown={event => {
+        let next: number | undefined;
+        if (event.key === "ArrowRight") next = (index + 1) % lifecycle.length;
+        if (event.key === "ArrowLeft") next = (index + lifecycle.length - 1) % lifecycle.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = lifecycle.length - 1;
+        if (next !== undefined) { event.preventDefault(); cycle.select(next); buttons.current[next]?.focus({ preventScroll: true }); }
+      }}><span><step.icon size={25} /></span><strong>{step.title}</strong><i aria-hidden="true"><b key={`${cycle.index}-${cycle.playing}-${cycle.running}`} /></i></button>)}
     </div>
-    <div className={styles.stageCard} id="sdlc-detail" role="region" aria-label="Selected SDLC stage">
-      <div className={styles.stageCardTop}><span>THE SDLC / 0{cycle.index + 1}</span><div>{cycle.motionAllowed ? <button type="button" onClick={cycle.toggle} aria-label={cycle.playing ? "Pause SDLC animation" : "Play SDLC animation"}>{cycle.playing ? <Pause size={13} /> : <Play size={13} />}{cycle.playing ? "Auto-playing" : "Play cycle"}</button> : <span>MANUAL EXPLORER</span>}</div></div>
-      <div className={styles.stageContent} key={cycle.index}>
-        <div className={styles.stageName}><span><StageIcon size={23} /></span><small>STAGE 0{cycle.index + 1} / {current.title.toUpperCase()}</small></div>
-        <h3>{current.question}</h3><p>{current.copy}</p>
-        <div className={styles.deliverables}><span>WHAT TAKES SHAPE</span>{current.deliverables.map(item => <div key={item}><Check size={15} />{item}</div>)}</div>
-        <div className={styles.artifact}><FileCheck2 size={22} /><div><small>{current.artifact}</small><strong>{current.outcome}</strong></div><ArrowUpRight size={18} /></div>
-      </div>
-      <div className={styles.stageNav}><span>{current.note}</span><div><button type="button" aria-label="Previous SDLC stage" onClick={() => cycle.select(cycle.index - 1)}><ArrowLeft size={18} /></button><button type="button" aria-label="Next SDLC stage" onClick={() => cycle.select(cycle.index + 1)}><ArrowRight size={18} /></button></div></div>
-      <div className={styles.stageTrack} aria-hidden="true">{lifecycle.map((stage, index) => <i key={stage.title} data-active={index === cycle.index} />)}</div>
+    <div className={styles.lifecycleTools}><span>Choose a stage to explore <span className={styles.swipeHint}>· Swipe for more</span></span>{motionAllowed ? <button type="button" onClick={cycle.toggle} aria-label={cycle.playing ? "Pause SDLC animation" : "Play SDLC animation"}>{cycle.playing ? <Pause size={15} /> : <Play size={15} />}{cycle.playing ? "Pause walkthrough" : "Play walkthrough"}</button> : <span>Explore at your own pace</span>}</div>
+    <div className={styles.stageDetail} id="software-stage-detail" role="region" aria-label="Selected SDLC stage">
+      <div className={styles.stageCopy} key={cycle.index}><span className={styles.eyebrow}>{current.title} <span>/ {cycle.index + 1} of 7</span></span><h3>{current.question}</h3><p>{current.copy}</p><ul>{current.deliverables.map(item => <li key={item}><Check size={17} />{item}</li>)}</ul><div className={styles.stageNavigation}><button type="button" onClick={() => cycle.select(cycle.index - 1)}>Previous stage</button><button type="button" onClick={() => cycle.select(cycle.index + 1)}>Next stage</button></div></div>
+      <div className={styles.stageVisual}><StageArtifact index={cycle.index} /></div>
     </div>
+    <p className={styles.feedbackNote}><GitBranch size={19} />A cycle, not a finish line. Feedback from every release helps shape the next one.</p>
   </div>;
 }
 
 export default function SoftwareDevelopmentPage() {
-  return <div className={styles.page}>
-    <section className={styles.hero}>
-      <div className={styles.container}>
-        <Link href="/services" className={styles.back}><ArrowLeft size={14} /> ALL EXPERTISE</Link>
-        <div className={styles.heroGrid}>
-          <div className={styles.heroCopy}><span className={styles.eyebrow}><i /> SOFTWARE DEVELOPMENT</span><h1>Built around you.<br /><em>Ready for<br className={styles.desktopBreak} /> what’s next.</em></h1><p>Custom software that fits your business. Connect your systems, simplify everyday work and give your next idea a solid foundation.</p><div className={styles.heroActions}><Link href="/contact?service=software-development" className={styles.primary}>Let’s build your software <ArrowUpRight size={18} /></Link><a href="#software-lifecycle" className={styles.textLink}>Explore our process <ArrowDown size={16} /></a></div><div className={styles.heroNote}><span><Code2 size={17} /></span><p>Your processes.<br /><strong>Your possibilities. Your software.</strong></p></div></div>
-          <DeliveryPreview />
-        </div>
-        <div className={styles.heroBottom}><span><i /> FROM COMPLEXITY TO CLARITY</span><div><span>Thoughtfully planned</span><i /><span>Built in iterations</span><i /><span>Made to evolve</span></div></div>
-      </div>
-    </section>
-    <section className={styles.services} id="software-services"><div className={styles.container}>
-      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>WHAT WE CAN BUILD</span><h2>Less working around it.<br /><em>More getting things done.</em></h2></div><p>From a single bottleneck to a connected business system, we start with what your team needs to do better.</p></div>
-      <div className={styles.serviceGrid}>{capabilities.map((item, index) => <article key={item.title}><div className={styles.serviceTop}><span><item.icon size={26} /></span><small>0{index + 1} /</small></div><h3>{item.title}</h3><p>{item.copy}</p><div className={styles.serviceTags}>{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div><Link href="/contact?service=software-development" aria-label={`Discuss ${item.title.toLowerCase()}`}>Let’s explore it <ArrowUpRight size={17} /></Link></article>)}</div>
+  const motionAllowed = useMotionPreference();
+  const [category, setCategory] = useState("All tools");
+  const filteredTools = technologies.filter(item => category === "All tools" || item.category === category);
+  return <div className={styles.page} data-motion={motionAllowed ? "on" : "off"}>
+    <section className={styles.hero}><div className={styles.container}>
+      <Link href="/services" className={styles.back}>All expertise / Software development</Link>
+      <div className={styles.heroGrid}><div className={styles.heroCopy}><span className={styles.eyebrow}>CUSTOM SOFTWARE DEVELOPMENT</span><h1>Software that<br />works <span>your way.</span></h1><p>Your processes are unique. Your software should be too. We build connected systems that simplify work and turn ambitious ideas into everyday tools.</p><div className={styles.heroActions}><Link href="/contact?service=software-development" className={styles.primary}>Let’s build something useful</Link><a href="#software-lifecycle" className={styles.secondary}>See how we build</a></div><div className={styles.heroPromise}><span><Check size={16} /> Built around your business</span><span><Check size={16} /> Made to evolve</span></div></div><OperationsDemo motionAllowed={motionAllowed} /></div>
+      <div className={styles.heroBottom}><span>FROM EVERYDAY FRICTION TO BETTER SOFTWARE</span><div><span>Custom platforms</span><span>Automation</span><span>Integrations</span></div></div>
     </div></section>
-    <section className={styles.lifecycle} id="software-lifecycle"><div className={styles.container}>
-      <div className={styles.sectionHeading}><div><span className={styles.eyebrow}><i /> FROM FIRST IDEA TO NEXT ITERATION</span><h2>Good software has<br /><em>a life beyond launch.</em></h2></div><div className={styles.lifecycleIntro}><strong>Software Development Life Cycle</strong><p>Seven connected stages. One shared direction. Explore how an idea becomes useful software, and how we keep improving it.</p></div></div>
-      <LifecycleExplorer />
-      <div className={styles.lifecycleNote}><GitBranch size={18} /><p>Progress is a conversation. Reviews and feedback connect these stages, so the plan can evolve with what we learn.</p><span>PLAN → BUILD → LEARN ↗</span></div>
-    </div></section>
-    <section className={styles.quality}><div className={styles.container}><div className={styles.qualityIntro}><span className={styles.eyebrow}>BUILT WITH INTENTION</span><h2>The details you<br />might not see.<br /><em>The difference<br />your team feels.</em></h2><p>Useful software needs more than features. We consider how it behaves, how it is maintained and how your people will work with it.</p><Link href="/contact?service=software-development" className={styles.textLink}>Tell us about your workflow <ArrowUpRight size={17} /></Link></div><div className={styles.foundationList}>{foundations.map((item, index) => <article key={item.title}><span><item.icon size={22} /></span><div><small>0{index + 1}</small><h3>{item.title}</h3><p>{item.copy}</p></div><Check size={18} /></article>)}</div></div></section>
-    <section className={styles.technology}><div className={styles.container}><div className={styles.sectionHeading}><div><span className={styles.eyebrow}>THE TOOLKIT</span><h2>The right tools.<br /><em>For your kind of challenge.</em></h2></div><p>A considered stack, chosen around your requirements, existing systems and the people who will maintain it.</p></div><div className={styles.techGrid}>{stack.map(([name, type, logo]) => <article key={name}><span><img src={logo} alt="" width={35} height={35} loading="lazy" /></span><strong>{name}</strong><small>{type}</small></article>)}</div><div className={styles.techNote}><Settings2 size={17} /><span>Technology choices are agreed during discovery and architecture planning.</span></div></div></section>
-    <section className={styles.faq}><div className={styles.container}><div><span className={styles.eyebrow}>A FEW GOOD QUESTIONS</span><h2>Before we<br /><em>write a line.</em></h2><p>Let’s make the important things clear.</p></div><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}<Plus size={18} /></summary><p>{answer}</p></details>)}</div></div></section>
-    <section className={styles.cta}><div className={styles.container}><span className={styles.eyebrow}>YOUR NEXT CHAPTER STARTS HERE</span><h2>A better way to work.<br /><em>Let’s build it.</em></h2><p>Tell us what’s slowing your team down, or what you’re ready to create.</p><Link href="/contact?service=software-development" className={styles.primary}>Talk about your project <ArrowUpRight size={19} /></Link><span className={styles.ctaMark} aria-hidden="true">&#123; &#125;</span></div></section>
+    <section className={styles.services}><div className={styles.container}><div className={styles.sectionHeading}><div><span className={styles.eyebrow}>WHAT WE BUILD</span><h2>Less friction.<br /><span>More possibility.</span></h2></div><p>For the workflows that spreadsheets can’t quite handle, and the ideas that off-the-shelf tools can’t quite fit.</p></div><div className={styles.serviceGrid}>{services.map(item => <article key={item.name}><div className={styles.serviceName}><item.icon size={21} /><span>{item.name}</span></div><ServiceArt type={item.visual} /><h3>{item.title}</h3><p>{item.copy}</p><span className={styles.serviceExamples}>{item.examples}</span></article>)}</div><div className={styles.serviceFoot}><p>Have a process that could work better?</p><Link href="/contact?service=software-development">Let’s map it out</Link></div></div></section>
+    <section className={styles.lifecycle} id="software-lifecycle"><div className={styles.container}><div className={styles.sectionHeading}><div><span className={styles.eyebrow}>THE SOFTWARE DEVELOPMENT LIFE CYCLE</span><h2>From “what if”<br />to <span>what’s next.</span></h2></div><p>A clear process, with room to learn. Follow the seven stages that take your software from the first conversation to its next release.</p></div><LifecycleExplorer motionAllowed={motionAllowed} /></div></section>
+    <section className={styles.principles}><div className={styles.container}><div className={styles.principlesIntro}><span className={styles.eyebrow}>BEYOND THE FEATURES</span><h2>Good software.<br /><span>Thought through.</span></h2><Link href="/contact?service=software-development" className={styles.primary}>Tell us what you’re working on</Link></div><div className={styles.principleList}>{[{ icon: Users, title: "People first.", copy: "Clear journeys, useful feedback and interfaces designed around the people doing the work." }, { icon: LockKeyhole, title: "Considered at every layer.", copy: "Permissions, data handling, validation and integrations planned alongside the features." }, { icon: GitBranch, title: "Ready for the next chapter.", copy: "Maintainable structure, documented decisions and a handover your team can use." }].map(item => <article key={item.title}><item.icon size={25} /><div><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}</div></div></section>
+    <section className={styles.technology}><div className={styles.container}><div className={styles.sectionHeading}><div><span className={styles.eyebrow}>THE RIGHT TOOLS FOR YOUR BUILD</span><h2>Purpose first.<br /><span>Technology follows.</span></h2></div><p>We choose the stack around your requirements, existing systems and future plans.</p></div><div className={styles.techFilters} role="group" aria-label="Filter software technologies">{["All tools", "Interface", "Application", "Database"].map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div><div className={styles.techGrid} aria-label={`${category} technologies`}>{filteredTools.map(item => <article key={item.name}><span><img src={item.logo} width={37} height={37} alt="" loading="lazy" /></span><div><strong>{item.name}</strong><small>{item.category}</small></div></article>)}</div><p className={styles.techNote}>Final technology choices are agreed during discovery and architecture planning.</p></div></section>
+    <section className={styles.faq}><div className={styles.container}><div><span className={styles.eyebrow}>BEFORE WE GET STARTED</span><h2>Good questions.<br /><span>Clear answers.</span></h2><p>Something else on your mind?</p><Link href="/contact?service=software-development">Let’s talk about it</Link></div><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}<Plus size={20} /></summary><p>{answer}</p></details>)}</div></div></section>
   </div>;
 }
