@@ -12,6 +12,7 @@ import {
 import WebDevelopmentPage from "@/components/studio/web-development-page";
 import MarketingPage from "@/components/studio/marketing-page";
 import WebApplicationsPage from "@/components/studio/web-applications-page";
+import SoftwareDevelopmentPage from "@/components/studio/software-development-page";
 import ServiceDemo from "@/components/studio/service-demo";
 import type { Metadata } from "next";
 export function generateStaticParams() {
@@ -37,6 +38,7 @@ export default async function ServiceDetail({
   if (slug === "web-development") return <WebDevelopmentPage />;
   if (slug === "digital-marketing") return <MarketingPage />;
   if (slug === "web-applications") return <WebApplicationsPage />;
+  if (slug === "software-development") return <SoftwareDevelopmentPage />;
   const concept = projects.find((project) => project.disciplines.includes(slug));
   const next = services[(services.indexOf(s) + 1) % services.length];
   return (
