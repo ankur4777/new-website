@@ -45,7 +45,7 @@ export default function PalettePicker() {
   }
 
   return <>
-    <button ref={trigger} className="palette-launcher" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open} aria-controls="color-studio">
+    <button ref={trigger} className="palette-launcher" aria-label="Open color studio" title="Open color studio" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open} aria-controls="color-studio">
       <span className="palette-launcher-orb"><AnimatedIcon name="palette" size={19}/></span>
       <span>Color studio<small>6 dark directions</small></span>
       <span className="palette-launcher-dot"/>

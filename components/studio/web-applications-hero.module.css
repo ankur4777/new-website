@@ -1189,3 +1189,17 @@
     transition: none !important;
   }
 }
+
+@media (max-width: 850px) {
+  .hero .intro > p { font-size: 16px; line-height: 1.8; }
+  .hero .primary, .hero .secondary { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 520px) {
+  .actions, .requestBottom { flex-wrap: wrap; }
+  .hero .advance { min-height: 44px; font-size: 12px; }
+  .hero .examples > button { min-height: 40px; }
+  .hero .previewControls > button { min-width: 36px; min-height: 36px; }
+}
+@media (max-width: 400px) {
+  .hero .advance { width: 100%; }
+}

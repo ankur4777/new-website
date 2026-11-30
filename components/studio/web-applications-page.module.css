@@ -47,3 +47,17 @@
 @media(prefers-reduced-motion:reduce){.page *, .page *::before,.page *::after{animation:none!important;transition:none!important}.heroChart i{transform:none}}
 
 @media(max-width:520px){.techGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (max-width: 850px) {
+  .heading > p, .page .bento p, .page .layerCopy p, .page .roadDetail p, .page .concept p { font-size: 15px; line-height: 1.8; }
+  .page .faq details p { font-size: 14px; line-height: 1.8; }
+  .faq summary { min-height: 44px; font-size: 15px; }
+  .layerList button, .roadSteps button { min-height: 54px; }
+  .roadNav button, .roadNav a { min-height: 44px; }
+  .roadNav { flex-wrap: wrap; gap: 12px; }
+}
+@media (max-width: 480px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento article { padding: 23px; }
+  .page .bento h3 { font-size: 22px; }
+}

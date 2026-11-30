@@ -83,3 +83,12 @@
 @media(max-width:700px){.heading{flex-direction:column;align-items:start;gap:15px;margin-bottom:24px}.section .heading p{max-width:500px}.journeyHeader{padding:15px}.interactionHint{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}.track{display:none}.step{padding:12px;border-color:#4a3f59;background:#251f32}.marker{align-self:start;width:40px;height:40px;margin-bottom:12px;border-radius:10px}.marker svg{width:19px}.stepCopy{font-size:11px;margin:7px 0 10px}.step>strong{font-size:17px}.stepNumber{font-size:9px}.detail{grid-template-columns:1fr;margin:0 12px}.art{border-left:0;border-top:1px solid #4d425c;min-height:300px;padding:28px 22px 43px}.navigation{padding:13px 12px}.navigation>span{font-size:10px}.navigationButtons{gap:5px}.navigationButtons button,.navigationButtons a{padding:10px;font-size:11px}.detailCopy{padding:21px}}
 @media(max-width:360px){.step{padding:9px}.step>strong{font-size:15px}.stepCopy{font-size:10px}.stepExplore{font-size:9px}.navigation{flex-wrap:wrap}.editorCode>div{font-size:10px}.floatTag{right:-5px}.art{padding-inline:15px}}
 @media(prefers-reduced-motion:reduce){.section *{animation:none!important;transition:none!important}}
+
+@media (max-width: 700px) {
+  .navigation { flex-wrap: wrap; gap: 14px; }
+  .navigationButtons { flex-wrap: wrap; }
+  .navigationButtons button, .navigationButtons a { min-height: 44px; }
+  .section .detailCopy p { font-size: 15px; }
+  .detailCopy li { align-items: start; line-height: 1.7; font-size: 14px; }
+  .detailCopy li svg { margin-top: 3px; }
+}

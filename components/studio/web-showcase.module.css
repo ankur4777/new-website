@@ -1259,3 +1259,10 @@
     padding-top: 18px;
   }
 }
+
+@media (max-width: 600px) {
+  .typePicker { flex-wrap: wrap; border-radius: 12px; }
+  .typePicker button { min-height: 44px; font-size: 12px; }
+  .showcaseControls { flex-wrap: wrap; gap: 12px; }
+  .showcaseControls button { min-width: 44px; min-height: 44px; }
+}

@@ -3,3 +3,24 @@
 @media(max-width:800px){.heroGrid{grid-template-columns:1fr}.heroCopy{max-width:580px}.hero h1{font-size:clamp(54px,9vw,76px)}.hero h1 br:last-of-type{display:none}.heroArt{width:min(510px,100%);margin:30px auto 0;height:510px}.searchCard{width:280px}.socialCard{width:180px;right:0}.hero{padding-bottom:45px}.back{margin-bottom:30px}.section{padding:65px 0}.sectionHeading{align-items:start;flex-direction:column;gap:20px;margin-bottom:30px}.sectionHeading>p{max-width:510px}.offer{padding:23px}.offer h3{font-size:25px}.offerBottom{gap:8px}.offerBottom .platform span{display:none}.goalPanel{grid-template-columns:1fr}.chart{max-width:none}.creativeGrid{grid-template-columns:1fr;gap:45px}.creativeWall{max-width:500px;margin:auto;order:2}.processGrid{grid-template-columns:repeat(2,1fr);gap:35px}.faqGrid{grid-template-columns:1fr;gap:35px}.cta{padding:65px 0}.platformStrip .container>div{justify-content:flex-start;gap:20px 25px}}
 @media(max-width:500px){.container{width:88%}.hero h1{font-size:51px}.heroCopy>p{font-size:14px}.heroChecks{gap:12px;font-size:10px}.heroArt{height:460px;margin-top:35px}.searchCard{width:235px;padding:12px}.searchCard>strong{font-size:11px}.searchCard p{font-size:8px}.socialCard{width:150px;top:153px}.socialCreative strong{font-size:24px}.central{width:137px;height:148px;left:43%;top:51%;border-radius:24px}.central svg{width:44px;height:44px}.central strong{font-size:13px}.orbit{width:310px;height:310px}.orbitSmall{width:235px;height:235px}.metaBubble{right:0;top:73px;padding:10px}.metaBubble .platform{font-size:10px}.growthCard{bottom:39px;gap:8px;padding:13px;left:0}.growthCard strong{font-size:10px}.tinyBars{margin-left:5px}.artCaption{font-size:8px}.offerGrid{grid-template-columns:1fr}.offerBottom .platform span{display:inline}.goalTabs{flex-direction:column}.goalTabs button{padding:13px 16px}.goalPanel{padding:22px;gap:30px}.goalPanel h3{font-size:27px}.chart{padding:18px}.bars{gap:8px}.processGrid{gap:28px 18px}.processGrid h3{font-size:17px}.processGrid p{font-size:11px}.creativeWall{gap:10px}.poster{padding:18px}.poster>strong{font-size:43px}.searchPreview{padding:19px 14px}.searchPreview>strong{font-size:20px}.emailPreview{padding:15px 10px}.emailPreview strong{font-size:11px}.emailPreview span{font-size:6px}.ctaSpark{width:110px;height:110px;opacity:.5}}
 @media(prefers-reduced-motion:reduce){.page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media (max-width: 800px) {
+  .heroGrid { grid-template-columns: minmax(0, 1fr); }
+  .heroCopy { min-width: 0; }
+  .heroCopy > p, .sectionHeading > p, .offer p, .goalPanel p, .processGrid p { font-size: 15px; line-height: 1.8; }
+  .goalTabs button, .actions a, .primary { min-height: 44px; }
+  .faqGrid summary { font-size: 15px; line-height: 1.6; }
+  .faqGrid details p { font-size: 14px; }
+}
+@media (max-width: 500px) {
+  .hero h1 { font-size: clamp(38px, 10.5vw, 51px); }
+  .actions { flex-wrap: wrap; }
+  .socialCard { right: 12px; max-width: 50%; }
+  .searchCard { max-width: 90%; }
+  .processGrid { grid-template-columns: minmax(0, 1fr); }
+  .processGrid h3 { font-size: 22px; }
+  .processGrid p { font-size: 15px; }
+}
+@media (max-width: 400px) {
+  .hero h1 br:last-of-type { display: inline; }
+}

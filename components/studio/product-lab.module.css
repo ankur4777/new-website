@@ -1494,3 +1494,51 @@
 .metrics > article > div {
   min-height: 27px;
 }
+
+.tableHint { display: none; }
+.tableWrap { overscroll-behavior-x: contain; }
+.tableWrap:focus-visible { outline: 3px solid #789b63; outline-offset: -3px; }
+@media (min-width: 601px) and (max-width: 1100px) {
+  .workspace { grid-template-columns: 180px minmax(0, 1fr); }
+  .lab .sidebar > button { font-size: 13px; gap: 8px; padding: 11px 9px; min-height: 44px; }
+  .sidebar > button > span { flex-shrink: 0; }
+}
+@media (max-width: 850px) {
+  .lab .heading > p, .lab .productFoot p { font-size: 15px; line-height: 1.8; }
+  .types strong { font-size: 14px; }
+  .types small { font-size: 11px; }
+  .lab .types > button { min-height: 60px; }
+  .lab .addButton, .lab .chrome > button, .lab .filters > button { min-height: 44px; }
+  .lab .search input { font-size: 16px; min-width: 0; }
+}
+@media (max-width: 600px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 13px; }
+  .brand { grid-column: 1 / -1; margin: 0 0 7px; }
+  .navLabel, .sideHint, .profile { display: none; }
+  .lab .sidebar > button { min-height: 44px; font-size: 12px; padding: 10px 8px; gap: 6px; }
+  .sidebar > button > span { font-size: 11px; flex-shrink: 0; }
+  .workspaceHeader, .recordHeader { flex-wrap: wrap; }
+  .workspaceHeader > div { min-width: 0; }
+  .lab .workspaceHeader p { font-size: 13px; line-height: 1.7; max-width: none; }
+  .lab .addButton { font-size: 12px; padding: 11px 14px; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics > article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .metrics > article > div > span { font-size: 12px; }
+  .metrics small { font-size: 11px; }
+  .search { width: 100%; max-width: none; min-height: 44px; padding: 8px 10px; }
+  .lab .search input { font-size: 16px; }
+  .filters { flex-wrap: wrap; gap: 4px; }
+  .lab .filters > button { font-size: 12px; }
+  .tableWrap { overflow-x: auto; }
+  .tableWrap table { min-width: 560px; }
+  .tableWrap td, .tableWrap th { padding: 12px; font-size: 12px; }
+  .recordName > strong { font-size: 13px; }
+  .lab .status { font-size: 12px; min-width: 76px; min-height: 40px; }
+  .tableHint { display: block; padding: 10px 12px; border-top: 1px solid #dbe4d1; font-size: 12px; color: #68805b; background: #f5f8ef; }
+}
+@media (max-width: 380px) {
+  .sidebar { grid-template-columns: minmax(0, 1fr); }
+  .types { grid-template-columns: minmax(0, 1fr); }
+  .lab .types > button { padding: 15px; }
+}

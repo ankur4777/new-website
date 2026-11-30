@@ -1548,3 +1548,14 @@
   .packageIcon { width: 42px; height: 42px; }
   .handoverActions > span { width: 100%; }
 }
+
+@media (max-width: 800px) {
+  .heroGrid > div > p { font-size: 16px; line-height: 1.8; }
+  .heading > p, .previewDetails > p, .foundationGrid p, .conceptGrid > div > p,
+  .processGrid p, .handoverGrid > div > p, .checklist p, .faq details p,
+  .handover .packageItem p, .handover .packageNote p { font-size: 15px; line-height: 1.8; }
+  .deviceSwitch button { min-height: 44px; }
+}
+@media (max-width: 480px) {
+  .foundationGrid, .processGrid { grid-template-columns: minmax(0, 1fr); }
+}

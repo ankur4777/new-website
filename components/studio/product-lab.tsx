@@ -446,7 +446,8 @@ function Workspace({ index }: { index: number }) {
                 Tap a status to update it <ArrowRight size={11} />
               </span>
             </div>
-            <div className={styles.tableWrap}>
+            <span className={styles.tableHint}>Scroll sideways to see every column.</span>
+            <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Demo records table. Scroll horizontally to see all columns.">
               <table>
                 <thead>
                   <tr>

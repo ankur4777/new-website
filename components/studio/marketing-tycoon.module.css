@@ -49,3 +49,15 @@
 @media(max-width:850px){.heading{flex-direction:column;align-items:start;gap:17px}.section .heading p{max-width:550px}.topbar{grid-template-columns:repeat(4,minmax(0,1fr));padding:14px}.brand{grid-column:1/-1}.stat strong{font-size:clamp(16px,3vw,23px)}.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.center{grid-column:1/-1;grid-row:1}.strategy{grid-row:2;grid-column:1;border-top:1px solid var(--mt-line)}.control{grid-row:2;grid-column:2;border-left:0;border-top:1px solid var(--mt-line)}.business{min-height:120px;grid-template-columns:1fr minmax(100px,210px)}.shopArt{max-width:210px}.shopCopy>strong{font-size:38px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.bars{height:90px}.overlay>div>strong{font-size:42px}}
 @media(max-width:530px){.container{width:94%}.topbar{gap:7px;padding:11px}.brand>span{width:39px;height:39px;font-size:29px}.brand strong{font-size:19px}.stat small{font-size:7px;letter-spacing:0}.stat strong{font-size:15px}.stat strong i{font-size:8px}.months{padding:0 8px 8px}.months>span{font-size:9px}.months>span small{display:none}.industries{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:6px}.industries button{padding:7px;gap:6px}.industries button>span{width:30px;height:30px;font-size:18px}.industries button strong{font-size:11px}.industries button small{font-size:8px}.workspace{display:flex;flex-direction:column}.center{order:0;padding:12px}.strategy{order:1;border-right:0;padding:14px}.control{order:2;padding:14px}.business{padding:12px;min-height:114px;grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}.shopCopy>strong{font-size:30px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bars{height:76px}.channelHead strong{font-size:13px}.channelHead small{font-size:10px}.channelHead b{font-size:13px}.allocation button{width:38px;height:36px}.allocation{grid-template-columns:38px minmax(0,1fr) 38px}.upgrades{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.upgrades button{display:flex;flex-direction:column;gap:5px;padding:7px}.upgrades strong{font-size:11px}.upgrades small{font-size:9px}.after{flex-direction:column;align-items:stretch;padding:16px}.after a{text-align:center}.gameFoot{padding:10px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.section *{animation:none!important;transition:none!important}}
+
+@media (max-width: 530px) {
+  .industries button, .allocation button, .primary { min-height: 44px; }
+  .allocation { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .allocation button { width: 44px; }
+}
+@media (max-width: 420px) {
+  .upgrades { grid-template-columns: minmax(0, 1fr); }
+  .upgrades button { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 10px; padding: 11px; }
+  .upgrades strong { font-size: 13px; }
+  .upgrades small { font-size: 12px; }
+}

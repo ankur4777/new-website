@@ -24,6 +24,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const [motion, setMotion] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const saved = localStorage.getItem("studio-motion");
     const on = saved
@@ -67,10 +69,33 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     };
   }, [menu]);
   useEffect(() => {
+    const desktop = matchMedia("(min-width: 901px)");
+    const resetNavigation = () => {
+      if (desktop.matches) { setMenu(false); setExpertise(false); }
+    };
+    desktop.addEventListener("change", resetNavigation);
+    return () => desktop.removeEventListener("change", resetNavigation);
+  }, []);
+  useEffect(() => {
+    if (!menu) return;
+    const links = () => Array.from(mobileMenuRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]") || []);
+    links()[0]?.focus();
+    const keepFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const controls = [menuToggleRef.current, ...links()].filter(Boolean) as HTMLElement[];
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener("keydown", keepFocus);
+    return () => document.removeEventListener("keydown", keepFocus);
+  }, [menu]);
+  useEffect(() => {
     const close = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMenu(false);
         setExpertise(false);
+        if (menu) menuToggleRef.current?.focus();
       }
     };
     const outside = (e: PointerEvent) => {
@@ -83,7 +108,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       document.removeEventListener("keydown", close);
       document.removeEventListener("pointerdown", outside);
     };
-  }, []);
+  }, [menu]);
   const toggleMotion = () => {
     const next = !motion;
     setMotion(next);
@@ -178,10 +203,12 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               Let’s talk <ArrowUpRight size={16} />
             </Link>
             <button
+              ref={menuToggleRef}
               className="menu-toggle"
               onClick={() => setMenu(!menu)}
               aria-label={menu ? "Close menu" : "Open menu"}
               aria-expanded={menu}
+              aria-controls="mobile-navigation"
             >
               <AnimatedIcon name={menu ? "close" : "menu"} size={23} />
             </button>
@@ -189,7 +216,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
       {menu && (
-        <div className="mobile-menu">
+        <div ref={mobileMenuRef} id="mobile-navigation" className="mobile-menu" role="navigation" aria-label="Mobile navigation">
           <span className="eyebrow">FIND YOUR NEXT CHAPTER</span>
           {[
             ["Home", "/"],
