@@ -27,6 +27,11 @@ export default function ContactForm() {
     const params = new URLSearchParams(location.search);
     const s = params.get("service");
     if (s && services.some((x) => x.slug === s)) setSelected([s]);
+    if (s === "graphic-design-video-editing") {
+      const focus = params.get("focus");
+      const option = services.find(x => x.slug === s)?.capabilities.find(item => item.title === focus);
+      if (option) setDescription("I’m interested in " + option.title.toLowerCase() + ". ");
+    }
     if (params.get("from") === "idea-studio") {
       try {
         const concept = parseConceptHandoff(sessionStorage.getItem(CONCEPT_HANDOFF_KEY));

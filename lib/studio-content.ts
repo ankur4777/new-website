@@ -320,6 +320,8 @@ export const services: Service[] = [
       { q: "Can I book design or editing separately?", a: "Yes. Start with one logo, a set of social posts or a single video edit. We can also plan a campaign with matching artwork and motion." },
       { q: "What do I need to share for a video edit?", a: "Bring your footage, a target length, the platforms you’ll publish on and any brand assets or references. Flag any clips that must be included and confirm permission to use the material." },
       { q: "Can I get different sizes for social media?", a: "We can plan vertical reels, square posts and widescreen versions in the brief. Each version gets its own framing, type placement and caption checks." },
+      { q: "Can you edit footage recorded on a phone?", a: "Yes. Send a few original clips first so we can check lighting, stability and audio. We’ll flag any shots worth recording again before we start cutting." },
+      { q: "How do I request changes to a video?", a: "Send one list of comments with the time and the change you want, such as “At 0:08, hold the product shot for another second.” We’ll confirm the review rounds in your brief." },
       { q: "Are editable design files included?", a: "We agree on the file formats, editable project files, revision rounds and any third-party font or music licences before production." },
     ],
   },
