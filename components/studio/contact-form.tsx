@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { company, services } from "@/lib/studio-content";
 import { CONCEPT_HANDOFF_KEY, getEnquiryLink, parseConceptHandoff } from "@/lib/project-concept";
 import { ArrowLeft } from "lucide-react";
@@ -19,6 +19,8 @@ export default function ContactForm() {
   const [budget, setBudget] = useState("Let’s discuss");
   const [error, setError] = useState("");
   const [brief, setBrief] = useState<Brief | null>(null);
+  const reviewRef = useRef<HTMLHeadingElement>(null);
+  const [copyStatus, setCopyStatus] = useState("");
   const [description, setDescription] = useState("");
   const [attachedConcept, setAttachedConcept] = useState<{ name: string; palette: string } | null>(null);
   useEffect(() => {
@@ -36,6 +38,7 @@ export default function ContactForm() {
       } catch {}
     }
   }, []);
+  useEffect(() => { if (brief) reviewRef.current?.focus(); }, [brief]);
   function clearConcept() {
     setAttachedConcept(null);
     setDescription("");
@@ -46,25 +49,38 @@ export default function ContactForm() {
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!selected.length) {
+      e.currentTarget.querySelector<HTMLElement>(".service-choices button")?.focus();
       setError("Please choose at least one service.");
       return;
     }
-    setError("");
     const data = new FormData(e.currentTarget);
+    if (!String(data.get("name")).trim() || description.trim().length < 15) {
+      setError("Please enter your name and at least 15 characters about your project.");
+      e.currentTarget.querySelector<HTMLElement>(!String(data.get("name")).trim() ? '[name="name"]' : '[name="description"]')?.focus();
+      return;
+    }
+    setError("");
+    setCopyStatus("");
     setBrief({
-      name: String(data.get("name")),
-      email: String(data.get("email")),
-      company: String(data.get("company")),
-      description: String(data.get("description")),
+      name: String(data.get("name")).trim(),
+      email: String(data.get("email")).trim(),
+      company: String(data.get("company")).trim(),
+      description: String(data.get("description")).trim(),
       timeline: String(data.get("timeline")),
       budget,
       services: selected.map((s) => services.find((x) => x.slug === s)!.name),
     });
   }
+  function briefText() {
+    if (!brief) return "";
+    return `YOUR NEXT BIG THING\nProject brief\n\nName: ${brief.name}\nEmail: ${brief.email}\nCompany: ${brief.company || "Not specified"}\n\nServices: ${brief.services.join(", ")}\nBudget: ${brief.budget}\nTimeline: ${brief.timeline}\n\nTHE IDEA\n${brief.description}\n\nPrepared on the website. This brief has not been sent.\n`;
+  }
+  async function copy() {
+    try { await navigator.clipboard.writeText(briefText()); setCopyStatus("Project brief copied."); }
+    catch { setCopyStatus("Clipboard access is unavailable. Download your brief instead."); }
+  }
   function download() {
-    if (!brief) return;
-    const text = `YOUR NEXT BIG THING\nProject brief\n\nName: ${brief.name}\nEmail: ${brief.email}\nCompany: ${brief.company || "Not specified"}\n\nServices: ${brief.services.join(", ")}\nBudget: ${brief.budget}\nTimeline: ${brief.timeline}\n\nTHE IDEA\n${brief.description}\n\nPrepared in website preview. This brief has not been sent.\n`;
-    const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    const url = URL.createObjectURL(new Blob([briefText()], { type: "text/plain" }));
     const a = document.createElement("a");
     a.href = url;
     a.download = "your-project-brief.txt";
@@ -106,11 +122,6 @@ export default function ContactForm() {
               </button>
             ))}
           </div>
-          {error && (
-            <p className="form-error" role="alert">
-              {error}
-            </p>
-          )}
         </fieldset>
         <fieldset>
           <legend>
@@ -194,22 +205,23 @@ export default function ContactForm() {
           </div>
         </fieldset>
         <div className="contact-submit">
+          {error && <p className="form-error" role="alert">{error}</p>}
           <button className="button button-primary" type="submit">
             <span>Prepare my project brief</span>
             <AnimatedIcon name="arrow" size={18} />
           </button>
           <p>
-            {company.email || company.whatsapp ? "Review your brief, then choose the contact link to share it with us." : <>Your details stay in this page.<br/>Direct enquiry delivery is waiting for the company contact details.</>}
+            {getEnquiryLink("", company).direct ? "Review your brief, then choose the contact link to share it with us." : <>Your details stay in this page.<br/>Direct enquiry delivery is waiting for the company contact details.</>}
           </p>
         </div>
       </form>
       {brief && (
-        <div className="brief-success" role="status">
+        <div className="brief-success">
           <span className="success-icon">
             <AnimatedIcon name="check" size={32} />
           </span>
           <span className="eyebrow">A GOOD IDEA HAS A STARTING POINT.</span>
-          <h2>
+          <h2 ref={reviewRef} tabIndex={-1}>
             Your brief
             <br />
             is <span className="gradient-text">ready.</span>
@@ -230,11 +242,13 @@ export default function ContactForm() {
               Download your brief
               <AnimatedIcon name="download" size={17} />
             </button>
-            <button className="text-link" onClick={() => setBrief(null)}>
+            <button type="button" className="button button-secondary" onClick={copy}>Copy brief</button>
+            <button className="text-link" onClick={() => { setBrief(null); setTimeout(() => document.querySelector<HTMLElement>(".service-choices button")?.focus(), 0); }}>
               <ArrowLeft size={16} />
               Edit my brief
             </button>
           </div>
+          <p role="status">{copyStatus}</p>
           <p className="brief-notice">
             {directContact?.direct ? "Your brief is ready to share. The contact link opens a message for you to review and send." : "Your brief has been prepared locally. Direct enquiry delivery will be connected when the company contact details are ready."}
           </p>

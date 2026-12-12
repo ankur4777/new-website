@@ -3,7 +3,7 @@ import { Eyebrow, Button, Arrow } from "@/components/studio/ui";
 import { processSteps } from "@/lib/studio-content";
 import { Check, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Our approach" };
+export const metadata: Metadata = { description: "Explore our four-stage project process from discovery through design, development, testing and handover.", title: "Our approach" };
 const deliverables = [
   [
     "Business and audience understanding",
@@ -79,6 +79,15 @@ export default function ProcessPage() {
             </div>
           </article>
         ))}
+      </section>
+      <section className="section-wrap section-space delivery-section">
+        <div className="section-heading"><div><Eyebrow>GET READY FOR A GOOD START</Eyebrow><h2>Bring the essentials.<br/><span className="muted">We’ll shape the rest together.</span></h2></div></div>
+        <div className="delivery-grid">
+          <article><span>01 / YOUR GOAL</span><h3>What needs to change?</h3><p>Tell us about the problem, the audience and the result you want.</p></article>
+          <article><span>02 / EXISTING MATERIAL</span><h3>What do you already have?</h3><p>Share relevant brand assets, content or existing system details once a secure access method is agreed.</p></article>
+          <article><span>03 / PRIORITIES</span><h3>What comes first?</h3><p>Bring a rough timeline, budget range and your must-have features. It’s fine if these are still open.</p></article>
+        </div>
+        <Link href="/contact" className="text-link">Prepare a project brief <Arrow/></Link>
       </section>
       <section className="section-wrap section-space process-promise">
         <Eyebrow>THROUGH EVERY STAGE</Eyebrow>

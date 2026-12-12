@@ -215,3 +215,30 @@ html { scroll-padding-top: calc(var(--header-height) + 20px); -webkit-text-size-
   .idea-preview-panel.is-expanded .idea-device-switch > button,
   .idea-direction-bar > button { min-height: 44px; min-width: 44px; }
 }
+
+/* Useful navigation and discovery controls on the informational pages. */
+.faq-directory{min-width:0}
+.faq-directory>label{display:block;font-size:15px;font-weight:650;margin-bottom:11px}
+.faq-search{display:flex;align-items:center;gap:12px;padding:0 14px;border:1px solid var(--line, #777);border-radius:9px;background:var(--panel,#22202d)}
+.faq-search input{flex:1;min-width:0;min-height:54px;background:none;border:0;color:inherit;font:inherit;outline-offset:3px;font-size:16px}
+.faq-search button{min-width:44px;min-height:44px;display:grid;place-items:center;color:inherit}
+.faq-categories{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.faq-categories button{padding:10px 13px;border:1px solid var(--line,#777);border-radius:7px;color:inherit;min-height:44px;font-size:14px}
+.faq-categories button[aria-pressed=true]{background:var(--accent);color:#191421;border-color:var(--accent)}
+.faq-result-count{font-size:14px;color:var(--muted,#a8a3b6);margin:15px 0}
+.faq-empty{padding:24px;border:1px solid var(--line,#777);border-radius:12px}.faq-empty p{margin:10px 0 20px}
+.studio-experiments-intro h2{font:650 clamp(34px,5vw,72px)/1.12 "Manrope Variable",sans-serif;letter-spacing:-.055em;margin:15px 0}.studio-experiments-intro p{max-width:620px;line-height:1.7}
+.mobile-menu a[aria-current=page]{color:var(--accent)}
+[id].section-wrap{scroll-margin-top:12px}
+:focus-visible{outline:2px solid var(--accent,#bba2fa);outline-offset:3px}
+@media(max-width:480px){.faq-categories button{font-size:13px;padding:9px 11px}.faq-search{padding-inline:10px;gap:7px}}
+
+/* Keep the initial content visible without a page-wide opacity/transform animation. */
+.main-content{animation:none}
+.delivery-section .section-heading>p{max-width:340px;line-height:1.7;font-size:16px}
+.delivery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
+.delivery-grid article{padding:clamp(19px,3vw,32px);border:1px solid var(--line);background:var(--panel,#1d1c27);border-radius:12px}
+.delivery-grid article>span{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:650}
+.delivery-grid h3{font-size:clamp(22px,2vw,30px);letter-spacing:-.035em;line-height:1.25;margin:18px 0 12px}
+.delivery-grid p{font-size:16px;line-height:1.7;color:var(--muted)}
+@media(max-width:800px){.delivery-grid{grid-template-columns:1fr}.delivery-section .section-heading>p{max-width:100%}}

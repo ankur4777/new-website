@@ -1,6 +1,7 @@
-import { Eyebrow, Accordion, Button } from "@/components/studio/ui";
+import { Eyebrow, Button } from "@/components/studio/ui";
+import FAQDirectory from "@/components/studio/faq-directory";
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Good questions" };
+export const metadata: Metadata = { title: "Good questions", description: "Find answers about digital project pricing, timelines, technology, mobile apps, launch and ongoing support." };
 export default function FAQ() {
   return (
     <>
@@ -29,7 +30,7 @@ export default function FAQ() {
             Let’s talk about it
           </Button>
         </div>
-        <Accordion />
+        <FAQDirectory />
       </section>
     </>
   );

@@ -3,7 +3,7 @@ import { Eyebrow, Button, Arrow, Process } from "@/components/studio/ui";
 import Link from "next/link";
 import { ArrowUpRight, Combine, Eye, HeartHandshake, Scan } from "lucide-react";
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "The studio" };
+export const metadata: Metadata = { description: "Get to know our approach to design, development and digital strategy, with a focus on people and useful experiences.", title: "The studio" };
 export default function About() {
   return (
     <>
@@ -99,6 +99,15 @@ export default function About() {
             </article>
           ))}
         </div>
+      </section>
+      <section className="section-wrap section-space delivery-section">
+        <div className="section-heading"><div><Eyebrow>WHAT WORKING TOGETHER LOOKS LIKE</Eyebrow><h2>Clear expectations.<br/><span className="muted">Better collaboration.</span></h2></div><p>Good relationships are built into the process, not left to chance.</p></div>
+        <div className="delivery-grid">
+          <article><span>01 / DIRECTION</span><h3>A scope you can understand.</h3><p>We agree on priorities, deliverables and dependencies before the build begins.</p></article>
+          <article><span>02 / PROGRESS</span><h3>Room to review and refine.</h3><p>Review key decisions and working examples as the project develops, with feedback shaping the next step.</p></article>
+          <article><span>03 / HANDOVER</span><h3>A useful next chapter.</h3><p>Discuss documentation, ownership, release responsibilities and ongoing support in the project agreement.</p></article>
+        </div>
+        <Link href="/process" className="text-link">Explore the entire process <Arrow/></Link>
       </section>
       <section className="about-statement">
         <div className="section-wrap">

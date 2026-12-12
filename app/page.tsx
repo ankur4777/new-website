@@ -111,9 +111,6 @@ export default function Home() {
         <ServicesList />
       </section>
       </div>
-      <ProjectBuilder />
-      <SparkCatch />
-      <DominoLogic />
       <div className="light-work">
       <section className="work-section section-wrap section-space" id="selected-work">
         <div className="section-heading reveal">
@@ -133,7 +130,6 @@ export default function Home() {
         <WorkGrid home />
       </section>
       </div>
-      <SignalBloom />
       <section className="studio-teaser section-wrap section-space">
         <div className="studio-visual reveal">
           <div className="grid-plane" />
@@ -224,6 +220,11 @@ export default function Home() {
         />
       </section>
       </div>
+      <section className="section-wrap section-space studio-experiments-intro" id="studio-experiments"><Eyebrow>EXPERIMENTS / BUILT FOR CURIOSITY</Eyebrow><h2>Explore what digital <span className="gradient-text">can do.</span></h2><p>Try an interactive design concept or take a break with our mini-games. These are creative experiments, not services you need to buy.</p></section>
+      <ProjectBuilder />
+      <SparkCatch />
+      <DominoLogic />
+      <SignalBloom />
     </>
   );
 }

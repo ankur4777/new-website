@@ -37,13 +37,15 @@ export default function Scene({
     const fallbackHost = host.current;
     fallbackHost.addEventListener("pointermove", fallbackMove);
     fallbackHost.addEventListener("pointerleave", fallbackLeave);
+    const cleanFallback = () => {
+      fallbackHost.removeEventListener("pointermove", fallbackMove);
+      fallbackHost.removeEventListener("pointerleave", fallbackLeave);
+    };
+    if (matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "off") return cleanFallback;
     const probe = document.createElement("canvas");
     const webgl = probe.getContext("webgl2");
     if (!webgl)
-      return () => {
-        fallbackHost.removeEventListener("pointermove", fallbackMove);
-        fallbackHost.removeEventListener("pointerleave", fallbackLeave);
-      };
+      return cleanFallback;
     webgl.getExtension("WEBGL_lose_context")?.loseContext();
     import("three")
       .then(async (THREE) => {
@@ -149,13 +151,14 @@ export default function Scene({
           (rings[1].material as InstanceType<typeof THREE.MeshBasicMaterial>).color.set(secondary);
         };
         palette();
-        const paletteObserver = new MutationObserver(palette);
-        paletteObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-palette"] });
+
         const clock = new THREE.Clock();
         let frame = 0,
           pointerX = 0,
           pointerY = 0,
           visible = true;
+        let dirty = true;
+        const schedule = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(render); };
         const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
         const resize = () => {
           const w = el.clientWidth,
@@ -164,12 +167,16 @@ export default function Scene({
           renderer.setSize(w, h);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
+          dirty = true;
+          schedule();
         };
         const observer = new ResizeObserver(resize);
         observer.observe(el);
         resize();
         const visibility = new IntersectionObserver(([entry]) => {
           visible = entry.isIntersecting;
+          if (!visible) { cancelAnimationFrame(frame); frame = 0; }
+          else { dirty = true; schedule(); }
         });
         visibility.observe(el);
         const move = (e: PointerEvent) => {
@@ -183,11 +190,12 @@ export default function Scene({
         };
         el.addEventListener("pointermove", move);
         el.addEventListener("pointerleave", leave);
-        const render = () => {
-          frame = requestAnimationFrame(render);
+        function render() {
+          frame = 0;
           if (!visible || document.hidden) return;
           const reduced =
             mq.matches || document.documentElement.dataset.motion === "off";
+          if (reduced && !dirty) return;
           const t = reduced ? 1.6 : clock.getElapsedTime();
           knot.rotation.y = reduced ? 0.35 : t * 0.13;
           knot.rotation.z = -0.2 + Math.sin(t * 0.22) * 0.16;
@@ -210,12 +218,22 @@ export default function Scene({
             -0.7,
           );
           renderer.render(scene, camera);
-        };
-        render();
+          dirty = false;
+          if (!reduced) schedule();
+        }
+        const refresh = () => { palette(); dirty = true; schedule(); };
+        const paletteObserver = new MutationObserver(refresh);
+        paletteObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-palette", "data-motion"] });
+        mq.addEventListener("change", refresh);
+        const onVisibility = () => { if(document.hidden) { cancelAnimationFrame(frame); frame = 0; } else { dirty = true; schedule(); } };
+        document.addEventListener("visibilitychange", onVisibility);
+        schedule();
         setReady(true);
         cleanup = () => {
           cancelAnimationFrame(frame);
           paletteObserver.disconnect();
+          mq.removeEventListener("change", refresh);
+          document.removeEventListener("visibilitychange", onVisibility);
           observer.disconnect();
           visibility.disconnect();
           el.removeEventListener("pointermove", move);

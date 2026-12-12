@@ -24,10 +24,12 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const [motion, setMotion] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const expertiseToggle = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const saved = localStorage.getItem("studio-motion");
+    let saved: string | null = null;
+    try { saved = localStorage.getItem("studio-motion"); } catch {}
     const on = saved
       ? saved === "on"
       : !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -96,6 +98,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         setMenu(false);
         setExpertise(false);
         if (menu) menuToggleRef.current?.focus();
+        else if (expertise) expertiseToggle.current?.focus();
       }
     };
     const outside = (e: PointerEvent) => {
@@ -108,11 +111,11 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       document.removeEventListener("keydown", close);
       document.removeEventListener("pointerdown", outside);
     };
-  }, [menu]);
+  }, [menu, expertise]);
   const toggleMotion = () => {
     const next = !motion;
     setMotion(next);
-    localStorage.setItem("studio-motion", next ? "on" : "off");
+    try { localStorage.setItem("studio-motion", next ? "on" : "off"); } catch {}
     document.documentElement.dataset.motion = next ? "on" : "off";
   };
   return (
@@ -137,12 +140,13 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             <span className="brand-period">.</span>
           </Link>
           <div className="desktop-nav">
-            <Link className={pathname === "/" ? "active" : ""} href="/">
+            <Link aria-current={pathname === "/" ? "page" : undefined} className={pathname === "/" ? "active" : ""} href="/">
               <AnimatedIcon name="home" size={16} />
               Home
             </Link>
             <div className="nav-dropdown">
               <button
+                ref={expertiseToggle}
                 className={pathname.startsWith("/services") ? "active" : ""}
                 onClick={() => setExpertise(!expertise)}
                 aria-expanded={expertise}
@@ -156,12 +160,12 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                 <div className="expertise-menu" id="expertise-menu">
                   <div className="dropdown-top">
                     <span>WHAT WE DO</span>
-                    <Link href="/services">
+                    <Link href="/services" onClick={() => setExpertise(false)}>
                       Explore all <ArrowUpRight size={14} />
                     </Link>
                   </div>
                   {services.map((s) => (
-                    <Link href={`/services/${s.slug}`} key={s.slug}>
+                    <Link prefetch={false} href={`/services/${s.slug}`} key={s.slug} aria-current={pathname === `/services/${s.slug}` ? "page" : undefined} onClick={() => { setExpertise(false); setMenu(false); }}>
                       <span style={{ color: s.accent }}>
                         <Icon name={s.icon} size={21} />
                       </span>
@@ -226,7 +230,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             ["Our approach", "/process"],
             ["Let’s talk", "/contact"],
           ].map(([l, h], i) => (
-            <Link key={h} href={h}>
+            <Link key={h} href={h} aria-current={pathname === h ? "page" : undefined} onClick={() => setMenu(false)}>
               <span className="mobile-nav-icon"><AnimatedIcon name={(["home", "layers", "work", "studio", "process", "contact"] as IconName[])[i]} size={23} /></span>
               {l}
               <AnimatedIcon name="arrow" />
@@ -234,7 +238,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           ))}
           <div className="mobile-service-links">
             {services.map((s) => (
-              <Link href={`/services/${s.slug}`} key={s.slug}>
+              <Link prefetch={false} href={`/services/${s.slug}`} key={s.slug} aria-current={pathname === `/services/${s.slug}` ? "page" : undefined} onClick={() => { setExpertise(false); setMenu(false); }}>
                 <Icon name={s.icon} size={16} />
                 {s.name}
                 <ArrowUpRight size={13} />
@@ -243,11 +247,11 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       )}
-      <main id="main" className="main-content" key={pathname}>
+      <main id="main" className="main-content" tabIndex={-1} inert={menu} key={pathname}>
         {children}
       </main>
       {pathname !== "/contact" && (
-        <section className="footer-cta section-wrap">
+        <section className="footer-cta section-wrap" inert={menu}>
           <div className="cta-top">
             <span className="eyebrow">
               <span className="status-dot" />
@@ -267,7 +271,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           </Link>
         </section>
       )}
-      <footer className="site-footer">
+      <footer className="site-footer" inert={menu}>
         <div className="section-wrap">
           <div className="footer-grid">
             <div className="footer-brand">
@@ -284,9 +288,6 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                 Strategy. Design. Technology.
                 <br />A little different. A lot of possibility.
               </p>
-              <span className="placeholder-label">
-                A new company. A name in the making.
-              </span>
             </div>
             <div>
               <span className="footer-heading">EXPLORE</span>
@@ -298,7 +299,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             <div>
               <span className="footer-heading">OUR EXPERTISE</span>
               {services.map((s) => (
-                <Link key={s.slug} href={`/services/${s.slug}`}>
+                <Link prefetch={false} key={s.slug} href={`/services/${s.slug}`}>
                   <Icon name={s.icon} size={14} />
                   {s.name}
                 </Link>

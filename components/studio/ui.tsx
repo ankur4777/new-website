@@ -16,7 +16,7 @@ import {
   Command,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatedIcon, type IconName } from "./animated-icon";
 import { services, projects, processSteps, faqs } from "@/lib/studio-content";
 export const Arrow = ({ down = false }: { down?: boolean }) =>
@@ -126,6 +126,7 @@ export function Accordion({
   items?: { q: string; a: string }[];
 }) {
   const [open, setOpen] = useState<number | null>(0);
+  const id = useId();
   return (
     <div className="accordion">
       {items.map((f, i) => (
@@ -134,13 +135,13 @@ export function Accordion({
             <button
               onClick={() => setOpen(open === i ? null : i)}
               aria-expanded={open === i}
-              aria-controls={`answer-${i}`}
+              aria-controls={`${id}-answer-${i}`}
             >
               <span>{f.q}</span>
               {open === i ? <Minus size={19} /> : <Plus size={19} />}
             </button>
           </h3>
-          <div className="faq-answer" id={`answer-${i}`} hidden={open !== i}>
+          <div className="faq-answer" id={`${id}-answer-${i}`} hidden={open !== i}>
             <p>{f.a}</p>
           </div>
         </div>
@@ -403,6 +404,7 @@ export function WorkGrid({ home = false }: { home?: boolean }) {
             key={f}
             onClick={() => setFilter(f)}
             className={f === filter ? "active" : ""}
+            aria-pressed={f === filter}
           >
             {f}
             {f === filter && <span />}
@@ -416,7 +418,7 @@ export function WorkGrid({ home = false }: { home?: boolean }) {
         {filtered.slice(0, home ? 2 : 4).map((p, i) => (
           <Link
             href={`/work/${p.slug}`}
-            className="project-card reveal"
+            className="project-card"
             key={p.slug}
           >
             <div className="project-visual-wrap">

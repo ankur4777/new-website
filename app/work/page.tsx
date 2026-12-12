@@ -1,6 +1,6 @@
 import { Eyebrow, WorkGrid } from "@/components/studio/ui";
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Our work — Design concepts" };
+export const metadata: Metadata = { description: "Explore original design concepts for websites, applications and digital marketing.", title: "Our work — Design concepts" };
 export default function Work() {
   return (
     <>

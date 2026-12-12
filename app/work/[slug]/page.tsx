@@ -12,9 +12,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  return {
-    title: `${projects.find((p) => p.slug === slug)?.name || "Project"} — Design concept`,
-  };
+  const project = projects.find(p => p.slug === slug);
+  return { title: `${project?.name || "Project"} — Design concept`, description: project?.summary };
 }
 export default async function Project({
   params,

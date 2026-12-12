@@ -1,9 +1,9 @@
 export const company = {
-  name: "YourCompany",
+  name: process.env.NEXT_PUBLIC_COMPANY_NAME?.trim() || "YourCompany",
   descriptor: "Digital, done differently.",
   // Add your company email or WhatsApp number (with country code) to enable direct concept enquiries.
-  email: "",
-  whatsapp: "",
+  email: process.env.NEXT_PUBLIC_COMPANY_EMAIL?.trim() || "",
+  whatsapp: process.env.NEXT_PUBLIC_COMPANY_WHATSAPP?.trim() || "",
 };
 
 export type Service = {
@@ -288,6 +288,14 @@ export const services: Service[] = [
       {
         q: "Do you help with app store submission?",
         a: "Store assets, testing, and submission preparation can be included. The final review and approval belong to the relevant app store.",
+      },
+      {
+        q: "Can my app work offline?",
+        a: "Selected functionality can be designed for offline use. We plan local storage, synchronisation and conflict handling based on the requirements.",
+      },
+      {
+        q: "Can we start with an MVP?",
+        a: "Yes. Start with a focused set of journeys, test with users and plan later releases based on feedback.",
       },
     ],
   },

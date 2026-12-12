@@ -27,30 +27,39 @@ export default function SignalBloom() {
   useEffect(() => {
     const el = stage.current, host = canvasHost.current;
     if (!el || !host) return;
-    let disposed = false, visible = true, frame = 0, last = 0, elapsed = 0, spread = 0, angle = 0;
+    let disposed = false, visible = false, frame = 0, last = 0, elapsed = 0, spread = 0, angle = 0;
     let draw: ((t: number, dt: number, animate: boolean) => void) | undefined;
     let disposeGPU: (() => void) | undefined;
     let paletteGPU: (() => void) | undefined;
     let dirty = true, reduced = false;
     const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const schedule = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(render); };
     const updatePreferences = () => {
       reduced = media.matches || document.documentElement.dataset.motion === "off";
       setMotion(!reduced);
       paletteGPU?.();
       dirty = true;
+      schedule();
     };
     updatePreferences();
     const preferences = new MutationObserver(updatePreferences);
     preferences.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion", "data-palette"] });
     media.addEventListener("change", updatePreferences);
-    const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; dirty = true; });
+    let attempted3D = false;
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting; dirty = true;
+      if (visible) {
+        schedule();
+        if (!attempted3D && !reduced && !matchMedia("(pointer: coarse)").matches) { attempted3D = true; void mount3D(); }
+      } else { cancelAnimationFrame(frame); frame = 0; last = 0; }
+    });
     visibility.observe(el);
     const slots = Array.from(el.querySelectorAll<HTMLElement>(".bloom-petal-slot"));
     const sculpture = el.querySelector<HTMLElement>(".bloom-sculpture");
     let seenBurst = 0, seenReset = 0;
 
-    const render = (now: number) => {
-      frame = requestAnimationFrame(render);
+    function render(now: number) {
+      frame = 0;
       const dt = Math.min((now - (last || now)) / 1000, 0.04);
       last = now;
       if (!visible || document.hidden) return;
@@ -78,8 +87,8 @@ export default function SignalBloom() {
       }
       spread *= Math.exp(-dt * 3.5);
       dirty = false;
-    };
-    frame = requestAnimationFrame(render);
+      if (!reduced) schedule();
+    }
 
     async function mount3D() {
       try {
@@ -162,6 +171,7 @@ export default function SignalBloom() {
           camera.position.z = camera.aspect < 0.9 ? 11 : 9.6;
           camera.updateProjectionMatrix();
           dirty = true;
+          schedule();
         };
         const resizeObserver = new ResizeObserver(resize);
         resizeObserver.observe(host!); resize();
@@ -212,11 +222,14 @@ export default function SignalBloom() {
           environment.dispose(); room.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
         };
         dirty = true;
+        schedule();
         setReady(true);
       } catch { /* The CSS 3D sculpture remains fully interactive without WebGL. */ }
     }
-    void mount3D();
+    const onVisibility = () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; last = 0; } else { dirty = true; schedule(); } };
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
       disposed = true; cancelAnimationFrame(frame); visibility.disconnect(); preferences.disconnect();
       media.removeEventListener("change", updatePreferences); disposeGPU?.();
     };

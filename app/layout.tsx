@@ -10,8 +10,12 @@ import "./concept-preview.css";
 import "./expertise.css";
 import "./responsive.css";
 import SiteShell from "@/components/studio/site-shell";
+import { siteOrigin } from "@/lib/site-origin";
 import { company } from "@/lib/studio-content";
+const origin = siteOrigin();
 export const metadata: Metadata = {
+  ...(origin ? { metadataBase: new URL(origin) } : {}),
+  openGraph: { type: "website", siteName: company.name },
   title: {
     default: `${company.name} — Digital, done differently.`,
     template: `%s | ${company.name}`,

@@ -126,7 +126,7 @@ Violet remains the default until you choose a direction. To change the default f
 
 The services and FAQ sections now use warm-white backgrounds, dark readable text, and darker versions of the selected brand accents. The hero, portfolio, studio content, and 3D artwork retain their dark backgrounds.
 
-**Spark Catch** is a small playable 3D arcade after the services section. It uses CSS perspective and six-sided cubes, so it also works without WebGL.
+**Spark Catch** is a small playable 3D arcade in the home page’s experiments section. It uses CSS perspective and six-sided cubes, so it also works without WebGL.
 
 - Start a 30-second round with **Play a round**. The game never starts automatically.
 - Move the cursor, drag horizontally on touch, or focus the board and use Left/Right to move the catcher.
@@ -159,7 +159,7 @@ Try booking times, a sample shopping bag, a demo checkout, a member view, a scri
 
 After generating, **Get more. Make it real.** carries the exact preview requirements into the contact form using temporary session storage. Editing the inputs requires updating the preview before contacting, so the brief matches what the visitor saw. Stored handoffs expire after 24 hours. If browser storage is unavailable, a copyable brief and an enquiry-form link appear.
 
-Add the company's real `email` or international `whatsapp` number to `company` in `lib/studio-content.ts` to enable a direct contact link. WhatsApp takes priority when both are provided. The link opens a message containing the brief for the visitor to review and send. Until a real destination is configured, the existing local enquiry form prepares a downloadable brief and clearly states that delivery is not connected.
+Set the real business email or international WhatsApp number via the public environment variables described below to enable a direct contact link. WhatsApp takes priority when both are provided. The link opens a message containing the brief for the visitor to review and send. Until a real destination is configured, the existing local enquiry form prepares a downloadable brief and clearly states that delivery is not connected.
 
 Relevant files: `lib/project-concept.ts`, `components/studio/project-builder.tsx`, `components/studio/concept-preview.tsx`, `components/studio/concept-illustration.tsx`, `app/project-builder.css`, `app/concept-preview.css`, and `components/studio/contact-form.tsx`.
 
@@ -169,7 +169,7 @@ npm.cmd run test:concept
 
 ## Signal Bloom controls
 
-The home page now includes **Signal Bloom** after the work collection. Its nineteen curved metallic petals are generated directly in code, with no downloaded 3D models, textures, or animation clips.
+The home page includes **Signal Bloom** in the experiments section. Its nineteen curved metallic petals are generated directly in code, with no downloaded 3D models, textures, or animation clips.
 
 - Move the pointer to attract, scatter, or swirl the petals using the three mode buttons.
 - Click or tap the sculpture, or use **Make it bloom**, to send an opening pulse through the petals.
@@ -192,7 +192,7 @@ The existing hero sculpture is retained and also responds to palette changes. Th
 - Fonts are installed with npm and served locally; no font service is required at runtime.
 - No database, API keys, hosting account, or ChatGPT sign-in is needed to run this local version.
 
-The contact form **does not send or store enquiries**. Email delivery or a backend still needs to be connected. Featured projects and their displayed data are labelled design concepts, not client results. Budget options are planning inputs, not service prices.
+The contact form **does not automatically send or store enquiries**. It supports reviewing, copying, downloading, or opening an email/WhatsApp message when a valid business contact is configured. Automated server-side delivery and storage would require a separately configured backend. Featured projects and their displayed data are labelled design concepts, not client results. Budget options are planning inputs, not service prices.
 
 ## What is in this ZIP
 
@@ -212,3 +212,22 @@ git push -u origin main
 ```
 
 If you already connected your local folder to the repository, copy the updated source files into that existing folder, then use `git add .`, `git commit`, and `git push`. Do not copy `node_modules` or `.next` between folders. The included `.gitignore` excludes dependencies, build output, local environment files, and TypeScript cache.
+
+
+## Production configuration on Render
+
+Use a Node Web Service with the repository's main branch and Node 22.13 or later.
+Build command: `npm ci && npm run build`. Start command: `npm start`.
+
+Set these public environment variables **before building** (see `.env.example`):
+
+- `NEXT_PUBLIC_COMPANY_NAME` — real business name (the fallback is YourCompany).
+- `NEXT_PUBLIC_COMPANY_EMAIL` — real public enquiry email.
+- `NEXT_PUBLIC_COMPANY_WHATSAPP` — public business number including country code, digits only.
+- `NEXT_PUBLIC_SITE_URL` — public production origin; Render's RENDER_EXTERNAL_URL is also supported for sitemap generation.
+
+Never put private credentials in NEXT_PUBLIC variables. The contact page generates a local brief; the messaging links open a draft for the visitor to send. Until a valid contact is configured, visitors can copy or download the brief, but cannot deliver it through the site. A valid production URL generates the sitemap and robots sitemap reference.
+
+Each expertise page now has a dedicated route and client bundle. Mobile and reduced-motion users use lightweight CSS sculpture fallbacks; GPU rendering stops when a scene is out of view or the tab is hidden. The app-development page has interactive sample concepts, platform guidance and a development roadmap. Software development has a business-solution explorer and seven-stage SDLC. The FAQ directory is searchable by topic.
+
+Run the full regression suite with `node --experimental-strip-types --test tests/*.test.mjs` and build with `npm run build`.
