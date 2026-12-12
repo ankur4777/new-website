@@ -1,0 +1,111 @@
+/* Light surfaces borrow the selected palette's darker paper colours. */
+.approach-paper, .values-paper, .studio-paper, .contact-form-wrap {
+  color-scheme: light;
+  --text: #202132;
+  --muted: #505265;
+  --line: #25223b26;
+  --accent: var(--paper-accent);
+  --mint: var(--paper-mint);
+  --accent-line: color-mix(in srgb, var(--accent) 24%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.approach-paper { background: #f6f4fc; }
+.approach-paper .timeline-number { color: var(--accent); font-weight: 500; }
+.approach-paper .timeline-stage { scroll-margin-top: 0; }
+.approach-paper .timeline-output { font-size: 13px; font-weight: 600; }
+.approach-paper .timeline-deliverables { min-width: 0; width: min(100%, 365px); }
+.approach-paper .timeline-deliverables > span, .values-paper .value > span { color: var(--accent); font-size: 12px; }
+.approach-paper .timeline-deliverables p, .approach-paper .timeline-main p, .values-paper .value p, .studio-paper p {
+  color: var(--muted); font-size: 16px; line-height: 1.7;
+}
+.values-paper { background: #f5f3eb; }
+.values-paper .muted { color: var(--accent); }
+.values-paper .value > svg { color: var(--accent); }
+.studio-paper { margin: 0; background: #e0f3ec; }
+.studio-paper .gradient-text, .brief-success .gradient-text {
+  background: none; color: var(--accent); -webkit-text-fill-color: currentColor;
+}
+.studio-paper .button-secondary, .contact-form-wrap .button-secondary {
+  color: var(--text); border-color: var(--accent-line); background: #ffffff99;
+}
+.studio-paper .button-secondary:hover, .contact-form-wrap .button-secondary:hover { background: white; border-color: var(--accent); }
+.contact-form-wrap {
+  background: #f7f6fc; border-color: #dfdbe9; color: var(--text);
+  border-radius: 18px; min-height: 0; align-self: start;
+}
+.contact-form-wrap legend { color: var(--text); font-size: 18px; font-weight: 650; }
+.contact-form-wrap legend > span, .contact-form-wrap .brief-summary > span, .contact-form-wrap .eyebrow { color: var(--accent); font-size: 12px; }
+.contact-form-wrap :is(.field-hint,.contact-submit > p,.brief-notice,.concept-attached p) { color: var(--muted); font-size: 14px; }
+.contact-form-wrap .service-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.contact-form-wrap .service-choices button {
+  text-align: left; color: #363549; background: white; border: 1px solid #ccc9db;
+  border-radius: 8px; padding: 11px; font-size: 14px; line-height: 1.4; min-height: 48px;
+}
+.contact-form-wrap .service-choices button :is(svg,span) { color: currentColor; }
+.contact-form-wrap .service-choices button svg { width: 18px; height: 18px; }
+.contact-form-wrap .service-choices button :last-child { margin-left: auto; }
+.contact-form-wrap .service-choices button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.contact-form-wrap .service-choices button.selected, .contact-form-wrap .button-primary {
+  color: #fff; background: var(--accent); border-color: var(--accent);
+}
+.contact-form-wrap .button-primary:hover { background: #232134; }
+.contact-form-wrap label { display: block; color: var(--text); font-size: 14px; font-weight: 550; }
+.contact-form-wrap label > span { color: #96304a; }
+.contact-form-wrap label > .optional { font-size: 13px; color: var(--muted); }
+.contact-form-wrap :is(input,textarea,select) {
+  background: #fff; color: var(--text); border-color: #c7c5d6; border-radius: 8px;
+  margin-top: 7px; min-height: 48px; font-size: 16px; font-weight: 400;
+}
+.contact-form-wrap :is(input,textarea)::placeholder { color: #6a6b7c; opacity: 1; }
+.contact-form-wrap :is(input,textarea,select):focus { box-shadow: 0 0 0 3px var(--accent-line); }
+.contact-form-wrap .contact-submit .form-error { color: #a2173b; margin: 0 0 14px; }
+.contact-form-wrap .brief-success { min-height: 0; overflow-wrap: anywhere; }
+.contact-form-wrap .brief-success h2 { font-size: clamp(38px,5vw,60px); }
+.contact-form-wrap .brief-summary p, .contact-form-wrap .brief-success > p { color: var(--muted); font-size: 15px; }
+.contact-form-wrap .success-icon { color: #195e44; background: #daf3e6; }
+.contact-form-wrap .brief-actions > *, .contact-form-wrap .contact-submit button { font-size: 14px; }
+.contact-form-wrap .brief-actions .text-link { color: var(--accent); }
+.contact-form-wrap .concept-attached { flex-wrap: wrap; overflow-wrap: anywhere; }
+.contact-form-wrap .concept-attached button { min-height: 44px; color: var(--accent); font-size: 14px; }
+@media (max-width: 570px), (min-width: 901px) and (max-width: 1100px) {
+  .contact-form-wrap .service-choices { grid-template-columns: 1fr; }
+}
+/* Six services in the directory and on the shared navigation. */
+.expertise-menu { max-height: calc(100dvh - var(--header-height) - 24px); overflow-y: auto; overscroll-behavior: contain; }
+.connection-map {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr auto auto; gap: 14px 10px;
+  align-items: center; justify-items: center; height: auto;
+}
+.connection-map .connection-core {
+  position: relative; inset: auto; transform: none; grid-column: 1 / -1; grid-row: 3;
+}
+.connection-map .connection-node {
+  position: relative; inset: auto; max-width: 100%; min-height: 44px;
+  font-size: 12px; line-height: 1.35;
+}
+.connection-map .connection-node svg { flex-shrink: 0; }
+.connection-map .connection-0, .connection-map .connection-5 { grid-column: 1 / -1; }
+.connection-map .connection-1, .connection-map .connection-2 { grid-column: 2; }
+.connection-map .connection-4 { grid-column: 1; grid-row: 2; }
+.connection-map .connection-3 { grid-column: 1; grid-row: 4; }
+.service-row .service-name { min-width: 0; }
+.service-row .service-name h3 { text-wrap: balance; }
+.studio-signature { display: flex; align-items: center; gap: clamp(6px,1vw,16px); min-width: 0; }
+@media(max-width: 1060px) and (min-width: 901px) {
+  .nav-inner { gap: 10px; }
+  .desktop-nav { gap: 12px; }
+  .nav-contact { padding-inline: 12px; gap: 5px; }
+  .desktop-nav > a > .animated-icon, .nav-dropdown > button > .animated-icon { display: none; }
+}
+@media(max-width: 440px) {
+  .nav-inner { gap: 6px; }
+  .nav-right { gap: 3px; }
+  .nav-contact { padding-inline: 9px; gap: 4px; }
+  .nav-contact > svg { display: none; }
+  .connection-map .connection-node { font-size: 11px; }
+  .service-row .service-name h3 { font-size: clamp(19px,5.4vw,23px); }
+}
+@media(max-width: 359px) {
+  .mobile-service-links { grid-template-columns: 1fr; }
+}

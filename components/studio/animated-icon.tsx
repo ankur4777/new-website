@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-export type IconName = "home" | "growth" | "web" | "layers" | "code" | "mobile" | "work" | "studio" | "process" | "contact" | "arrow" | "down" | "palette" | "magnet" | "scatter" | "swirl" | "burst" | "reset" | "download" | "check" | "menu" | "close";
+export type IconName = "creative" | "home" | "growth" | "web" | "layers" | "code" | "mobile" | "work" | "studio" | "process" | "contact" | "arrow" | "down" | "palette" | "magnet" | "scatter" | "swirl" | "burst" | "reset" | "download" | "check" | "menu" | "close";
 
 /** Original motion-ready line icons. Decorative: the surrounding control supplies its label. */
 export function AnimatedIcon({ name, size = 22, className = "", delay = 0 }: { name: IconName; size?: number; className?: string; delay?: number }) {
@@ -12,6 +12,7 @@ export function AnimatedIcon({ name, size = 22, className = "", delay = 0 }: { n
     case "layers": content = <><path className="icon-layer layer-one" d="m3 7 9-4 9 4-9 4Z"/><path className="icon-layer layer-two" d="m3 12 9 4 9-4"/><path className="icon-layer layer-three" d="m3 17 9 4 9-4"/></>; break;
     case "code": content = <><path className="icon-code-left" d="m8 6-6 6 6 6"/><path className="icon-code-right" d="m16 6 6 6-6 6"/><path className="icon-trace" d="m14 3-4 18"/></>; break;
     case "mobile": content = <><rect className="icon-phone" x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 18h2"/><path className="icon-signal" d="m9 12 2 2 4-5"/></>; break;
+    case "creative": content = <><rect x="2" y="4" width="20" height="16" rx="3"/><path className="icon-lift" d="m10 9 5 3-5 3Z"/><path d="M2 8h4m-4 8h4M6 4v16M18 4v16m0-12h4m-4 8h4"/></>; break;
     case "work": content = <><rect className="icon-tile tile-one" x="3" y="3" width="7" height="7" rx="1.5"/><rect className="icon-tile tile-two" x="14" y="3" width="7" height="7" rx="1.5"/><rect className="icon-tile tile-three" x="3" y="14" width="7" height="7" rx="1.5"/><rect className="icon-tile tile-four" x="14" y="14" width="7" height="7" rx="1.5"/></>; break;
     case "studio": content = <><path className="icon-star" d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4Z"/><path className="icon-signal" d="M20 2v4m-2-2h4"/></>; break;
     case "process": content = <><path className="icon-trace" d="M5 5h10a4 4 0 0 1 0 8H9a3 3 0 0 0 0 6h10"/><circle cx="5" cy="5" r="2"/><path className="icon-arrow" d="m17 16 3 3-3 3"/></>; break;

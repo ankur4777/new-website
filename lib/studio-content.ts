@@ -299,6 +299,30 @@ export const services: Service[] = [
       },
     ],
   },
+  {
+    slug: "graphic-design-video-editing",
+    number: "06",
+    name: "Graphic design & video editing",
+    short: "Brand identities, artwork and films.",
+    headline: ["Graphic design", "& video editing."],
+    description: "Build a visual identity, launch a campaign or turn raw footage into a polished reel. Explore logo design, social graphics, video editing and motion graphics.",
+    accent: "var(--service-warm)",
+    icon: "creative",
+    tags: ["Branding", "Video editing", "Illustration", "Motion graphics"],
+    capabilities: [
+      { title: "Brand identity", description: "Logo variations, colour palettes, typography and a guide for using them together." },
+      { title: "Campaign graphics", description: "Social carousels, digital ads, posters and print layouts adapted for each channel." },
+      { title: "Video editing", description: "Turn interviews, product footage or raw clips into a story with clean cuts, colour correction, captions and sound." },
+      { title: "Motion graphics", description: "Animated logos, title sequences, transitions and explainer graphics for social posts and films." },
+    ],
+    workflow: ["Share the brief", "Choose a direction", "Review the first cut", "Receive final artwork and exports"],
+    questions: [
+      { q: "Can I book design or editing separately?", a: "Yes. Start with one logo, a set of social posts or a single video edit. We can also plan a campaign with matching artwork and motion." },
+      { q: "What do I need to share for a video edit?", a: "Bring your footage, a target length, the platforms you’ll publish on and any brand assets or references. Flag any clips that must be included and confirm permission to use the material." },
+      { q: "Can I get different sizes for social media?", a: "We can plan vertical reels, square posts and widescreen versions in the brief. Each version gets its own framing, type placement and caption checks." },
+      { q: "Are editable design files included?", a: "We agree on the file formats, editable project files, revision rounds and any third-party font or music licences before production." },
+    ],
+  },
 ];
 export const projects = [
   {

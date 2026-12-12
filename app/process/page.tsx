@@ -51,6 +51,7 @@ export default function ProcessPage() {
           ))}
         </div>
       </section>
+      <div className="light-band approach-paper">
       <section className="section-wrap process-timeline">
         {processSteps.map((s, i) => (
           <article
@@ -80,6 +81,7 @@ export default function ProcessPage() {
           </article>
         ))}
       </section>
+      </div>
       <section className="section-wrap section-space delivery-section">
         <div className="section-heading"><div><Eyebrow>GET READY FOR A GOOD START</Eyebrow><h2>Bring the essentials.<br/><span className="muted">We’ll shape the rest together.</span></h2></div></div>
         <div className="delivery-grid">

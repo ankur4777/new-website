@@ -57,6 +57,7 @@ export default function About() {
           </p>
         </div>
       </section>
+      <div className="light-band values-paper">
       <section className="section-wrap section-space">
         <div className="section-heading">
           <div>
@@ -100,6 +101,7 @@ export default function About() {
           ))}
         </div>
       </section>
+      </div>
       <section className="section-wrap section-space delivery-section">
         <div className="section-heading"><div><Eyebrow>WHAT WORKING TOGETHER LOOKS LIKE</Eyebrow><h2>Clear expectations.<br/><span className="muted">Better collaboration.</span></h2></div><p>Good relationships are built into the process, not left to chance.</p></div>
         <div className="delivery-grid">
@@ -109,7 +111,7 @@ export default function About() {
         </div>
         <Link href="/process" className="text-link">Explore the entire process <Arrow/></Link>
       </section>
-      <section className="about-statement">
+      <section className="about-statement light-band studio-paper">
         <div className="section-wrap">
           <Eyebrow>OUR KIND OF DIGITAL</Eyebrow>
           <h2>

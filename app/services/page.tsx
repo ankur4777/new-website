@@ -10,7 +10,7 @@ import {
 
   Accordion,
 } from "@/components/studio/ui";
-export const metadata: Metadata = { title: "Our expertise", description: "Explore digital marketing, websites, web applications, custom software and mobile app development. Find the right service for your project." };
+export const metadata: Metadata = { title: "Our expertise", description: "Explore digital marketing, websites, web applications, custom software, mobile apps, graphic design and video editing. Find the right service for your project." };
 export default function Services() {
   return (
     <>
@@ -25,7 +25,7 @@ export default function Services() {
           <Scene variant="small" />
         </div>
         <div className="page-hero-bottom">
-          <span>FIVE DISCIPLINES. ONE SHARED DIRECTION.</span>
+          <span>SIX DISCIPLINES. ONE SHARED DIRECTION.</span>
           <span>EXPLORE BELOW ↓</span>
         </div>
       </section>

@@ -9,6 +9,7 @@ import "./project-builder.css";
 import "./concept-preview.css";
 import "./expertise.css";
 import "./responsive.css";
+import "./studio-light.css";
 import SiteShell from "@/components/studio/site-shell";
 import { siteOrigin } from "@/lib/site-origin";
 import { company } from "@/lib/studio-content";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     template: `%s | ${company.name}`,
   },
   description:
-    "A different perspective on digital. Digital marketing, websites, web applications, custom software, and mobile apps — thoughtfully connected.",
+    "A different perspective on digital. Digital marketing, websites, web applications, custom software, mobile apps, graphic design and video editing.",
   icons: { icon: "/favicon.svg" },
 };
 export default function RootLayout({

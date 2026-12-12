@@ -15,7 +15,7 @@
   border-radius: 1.25rem;
   background: linear-gradient(140deg, color-mix(in srgb, var(--discipline) 10%, var(--surface)), var(--surface) 65%);
 }
-.expertise-card:nth-last-child(-n+2) { grid-column: span 3; }
+
 .expertise-symbol {
   display: grid;
   place-items: center;

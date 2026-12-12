@@ -2,7 +2,7 @@ import { Eyebrow } from "@/components/studio/ui";
 import ContactForm from "@/components/studio/contact-form";
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-export const metadata: Metadata = { description: "Prepare a project brief for your website, mobile app, software or digital marketing project.", title: "Let’s talk" };
+export const metadata: Metadata = { description: "Prepare a project brief for your website, mobile app, software, digital marketing, design or video project.", title: "Let’s talk" };
 export default function Contact() {
   return (
     <section className="section-wrap contact-page">
