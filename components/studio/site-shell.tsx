@@ -15,7 +15,7 @@ import {
 import { company, services } from "@/lib/studio-content";
 import { Icon } from "./ui";
 import { AnimatedIcon, type IconName } from "./animated-icon";
-import StudioRobot from "./studio-robot";
+import HeaderRace from "./header-race";
 import PalettePicker from "./palette-picker";
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
@@ -141,7 +141,6 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             {company.name}
             <span className="brand-period">.</span>
           </Link>
-          <StudioRobot menuOpen={menu} />
           </div>
           <div className="desktop-nav">
             <Link aria-current={pathname === "/" ? "page" : undefined} className={pathname === "/" ? "active" : ""} href="/">
@@ -222,6 +221,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
         </nav>
+        <HeaderRace motion={motion} paused={menu || expertise} />
       </header>
       {menu && (
         <div ref={mobileMenuRef} id="mobile-navigation" className="mobile-menu" role="navigation" aria-label="Mobile navigation">

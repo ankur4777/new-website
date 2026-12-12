@@ -1,8 +1,16 @@
 /* Shared layout rules, loaded after page styles so navigation, forms and content
    use the same breakpoints. Component previews keep their own internal scale. */
-:root { --header-height: 87px; }
+:root {
+  --nav-height: 64px;
+  --track-height: 52px;
+  --header-height: calc(var(--nav-height) + var(--track-height));
+}
+html[data-motion="off"] { --track-height: 0px; --nav-height: 87px; }
+.site-header .nav-inner { position: relative; z-index: 1; height: var(--nav-height); }
+@media (max-height: 520px) {
+  :root { --track-height: 37px; }
+}
 html { scroll-padding-top: calc(var(--header-height) + 20px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-.nav-inner { height: var(--header-height); }
 .main-content, .main-content > *, .section-wrap { min-width: 0; }
 .hero-layout > *, .intro-split > *, .work-grid > *, .process-grid > *,
 .why-grid > *, .case-story > *, .timeline-stage > *, .contact-page > *,
@@ -22,7 +30,8 @@ html { scroll-padding-top: calc(var(--header-height) + 20px); -webkit-text-size-
   .work-filters > .concept-label { margin-left: 0; }
 }
 @media (max-width: 900px) {
-  :root { --header-height: 76px; }
+  :root { --nav-height: 56px; }
+  html[data-motion="off"] { --nav-height: 76px; }
   .nav-inner { width: calc(100% - 48px); gap: 16px; }
   .desktop-nav { display: none; }
   .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 8px; flex-shrink: 0; }
