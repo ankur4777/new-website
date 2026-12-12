@@ -96,13 +96,13 @@
   .nav-inner { gap: 10px; }
   .desktop-nav { gap: 12px; }
   .nav-contact { padding-inline: 12px; gap: 5px; }
-  .desktop-nav > a > .animated-icon, .nav-dropdown > button > .animated-icon { display: none; }
+  .desktop-nav .menu-face > .animated-icon { display: none; }
 }
 @media(max-width: 440px) {
   .nav-inner { gap: 6px; }
   .nav-right { gap: 3px; }
   .nav-contact { padding-inline: 9px; gap: 4px; }
-  .nav-contact > svg { display: none; }
+  .nav-contact .menu-face > svg { display: none; }
   .connection-map .connection-node { font-size: 11px; }
   .service-row .service-name h3 { font-size: clamp(19px,5.4vw,23px); }
 }

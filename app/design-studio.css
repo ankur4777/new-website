@@ -23,7 +23,7 @@ body { transition: background-color .35s ease, color .35s ease; }
 .desktop-nav .animated-icon { color: var(--accent); opacity: .65; }
 .desktop-nav :is(.active, a:hover, button:hover) .animated-icon { opacity: 1; }
 .nav-contact { gap: 9px; }
-.nav-contact > svg:last-child { margin-left: 10px; }
+.nav-contact .menu-face > svg:last-child { margin-left: 10px; }
 .mobile-nav-icon { display: grid; place-items: center; color: var(--accent) !important; }
 .dropdown-top a, .note-code svg, .ribbon-star, .about-star, .case-title > p { color: var(--accent); }
 .note-strategy > .animated-icon { color: var(--mint); }
@@ -212,9 +212,9 @@ body { transition: background-color .35s ease, color .35s ease; }
   .bloom-stage { height: 470px; }
 }
 @media (max-width: 700px) {
-  .nav-contact > .icon-contact { display: none; }
+  .nav-contact .menu-face > .icon-contact { display: none; }
   .nav-contact { gap: 5px; }
-  .nav-contact > svg:last-child { margin-left: 4px; }
+  .nav-contact .menu-face > svg:last-child { margin-left: 4px; }
   .bloom-intro h2 { font-size: 38px; }
   .bloom-intro > p:not(.bloom-hint) { font-size: 11px; margin-top: 19px; }
   .bloom-modes { margin-top: 21px; }

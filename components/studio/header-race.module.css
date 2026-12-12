@@ -3,7 +3,7 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  --sprite: 27px;
+  contain: strict;
 }
 .actor {
   position: absolute;
@@ -17,19 +17,32 @@
   pointer-events: auto;
   will-change: transform;
 }
-.actor:disabled { pointer-events: none; }
+.actor:disabled { pointer-events: none; opacity: 1; }
 .actor:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.actor canvas {
+.scene canvas {
   position: absolute;
-  height: var(--sprite);
-  width: auto;
-  left: 50%;
+  width: 44px;
+  height: auto;
+  max-width: none;
   bottom: 0;
-  translate: -50% 0;
+  left: 0;
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+.scene .puppy { width: 96px; }
+.perch {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 20px;
+  background: #b5ffe3;
+  border-radius: 2px;
+  box-shadow: 0 0 7px #b5ffe35e;
 }
 .bubble {
   position: absolute;
-  left: 36px;
+  left: 14px;
   bottom: 6px;
   color: #231939;
   background: #b5ffe3;
@@ -40,7 +53,6 @@
 }
 .rope {
   position: absolute;
-  height: 46px;
   width: 2px;
   bottom: 0;
   background: repeating-linear-gradient(145deg,#dec0ff 0 3px,#8762b2 3px 5px);
@@ -55,7 +67,5 @@
   border-radius: 50%;
 }
 @media (max-width: 900px) {
-  .scene { --sprite: 22px; }
-  .bubble { bottom: 3px; left: 33px; }
-  .rope { height: 41px; }
+  .bubble { bottom: 3px; left: 11px; }
 }

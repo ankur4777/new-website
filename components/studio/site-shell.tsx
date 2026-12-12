@@ -19,7 +19,8 @@ import HeaderRace from "./header-race";
 import PalettePicker from "./palette-picker";
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  // Static hosts can append a trailing slash to a prerendered route.
+  const pathname = usePathname().replace(/\/+$/, "") || "/";
   const [menu, setMenu] = useState(false);
   const [expertise, setExpertise] = useState(false);
   const [motion, setMotion] = useState(true);
@@ -128,24 +129,24 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <nav ref={navRef} className="nav-inner" aria-label="Main navigation">
           <div className="studio-signature">
-          <Link
-            href="/"
-            className="wordmark"
-            aria-label={`${company.name} home`}
-          >
-            <span className="brand-symbol">
-              <i />
-              <i />
-              <i />
-            </span>
-            {company.name}
-            <span className="brand-period">.</span>
-          </Link>
+            <Link href="/" className="wordmark" aria-label={`${company.name} home`}>
+              <span className="menu-face">
+                <span className="brand-symbol">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                {company.name}
+                <span className="brand-period">.</span>
+              </span>
+            </Link>
           </div>
           <div className="desktop-nav">
             <Link aria-current={pathname === "/" ? "page" : undefined} className={pathname === "/" ? "active" : ""} href="/">
-              <AnimatedIcon name="home" size={16} />
-              Home
+              <span className="menu-face">
+                <AnimatedIcon name="home" size={16} />
+                Home
+              </span>
             </Link>
             <div className="nav-dropdown">
               <button
@@ -155,9 +156,11 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                 aria-expanded={expertise}
                 aria-controls="expertise-menu"
               >
-                <AnimatedIcon name="layers" size={16} />
-                Expertise
-                <ChevronDown size={13} className={expertise ? "rotate" : ""} />
+                <span className="menu-face">
+                  <AnimatedIcon name="layers" size={16} />
+                  Expertise
+                  <ChevronDown size={13} className={expertise ? "rotate" : ""} />
+                </span>
               </button>
               {expertise && (
                 <div className="expertise-menu" id="expertise-menu">
@@ -186,28 +189,36 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               className={pathname.startsWith("/work") ? "active" : ""}
               href="/work"
             >
-              <AnimatedIcon name="work" size={16} />
-              Our work
+              <span className="menu-face">
+                <AnimatedIcon name="work" size={16} />
+                Our work
+              </span>
             </Link>
             <Link
               className={pathname === "/about" ? "active" : ""}
               href="/about"
             >
-              <AnimatedIcon name="studio" size={16} />
-              The studio
+              <span className="menu-face">
+                <AnimatedIcon name="studio" size={16} />
+                The studio
+              </span>
             </Link>
             <Link
               className={pathname === "/process" ? "active" : ""}
               href="/process"
             >
-              <AnimatedIcon name="process" size={16} />
-              Our approach
+              <span className="menu-face">
+                <AnimatedIcon name="process" size={16} />
+                Our approach
+              </span>
             </Link>
           </div>
           <div className="nav-right">
             <Link href="/contact" className="nav-contact">
-              <AnimatedIcon name="contact" size={17} />
-              Let’s talk <ArrowUpRight size={16} />
+              <span className="menu-face">
+                <AnimatedIcon name="contact" size={17} />
+                Let’s talk <ArrowUpRight size={16} />
+              </span>
             </Link>
             <button
               ref={menuToggleRef}
@@ -217,7 +228,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               aria-expanded={menu}
               aria-controls="mobile-navigation"
             >
-              <AnimatedIcon name={menu ? "close" : "menu"} size={23} />
+              <span className="menu-face">
+                <AnimatedIcon name={menu ? "close" : "menu"} size={23} />
+              </span>
             </button>
           </div>
         </nav>
