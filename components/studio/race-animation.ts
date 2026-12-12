@@ -1,27 +1,43 @@
 // Coordinates use a 96 × 52 sprite, with the ground at y=49.
-// Each trip alternates the workout while the duck keeps moving.
+// Each crossing has one routine. Stops extend the trip without speeding up the walk.
 const tau = 2 * Math.PI;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => (1 - Math.cos(Math.PI * clamp(n))) / 2;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const lap = 10;
+const trips = [
+  { action: "wave", travel: 23, stop: 0, at: .21 },
+  { action: "rest", travel: 14, stop: 5, at: .62 },
+  { action: "climb", travel: 21, stop: 5, at: 0 },
+  { action: "jog", travel: 14, stop: 0, at: 0 },
+  { action: "push-ups", travel: 18, stop: 4, at: .42 },
+  { action: "walk", travel: 23, stop: 0, at: 0 },
+  { action: "handstand", travel: 18, stop: 4, at: .67 },
+  { action: "jog", travel: 15, stop: 0, at: 0 },
+] as const;
+const duration = trips.reduce((total, trip) => total + trip.travel + trip.stop, 0);
 
-export function raceFrame(time: number) {
-  const trip = Math.floor(time / lap);
-  const t = time % lap;
-  const direction = trip % 2 ? -1 : 1;
-  const progress = .34 * Math.min(1, t / 2.35) + .66 * clamp((t - 4.85) / 3.6);
-  const duck = clamp(t / 8.95);
+export function raceFrame(time: number, menuAnchor: number) {
+  let t = time % duration, index = 0;
+  while (t >= trips[index].travel + trips[index].stop) {
+    t -= trips[index].travel + trips[index].stop;
+    index++;
+  }
+  const { action, travel, stop, at } = trips[index];
+  const direction = index % 2 ? -1 : 1;
+  const target = action === "climb" ? menuAnchor : at;
+  const local = t - travel * target;
+  const progress = (t - Math.max(0, Math.min(local, stop))) / travel;
+  const hold = ease(local / .55) * ease((stop - local) / .55);
+  const climb = action === "climb" ? hold : 0;
+  const walking = action === "wave" || action === "walk" || action === "climb";
   return {
-    time, t, direction,
+    time, local, action, direction, walking,
     position: direction === 1 ? progress : 1 - progress,
-    duckPosition: direction === 1 ? duck : 1 - duck,
-    // Let the duck start ahead on the return trip without crossing the dancer.
-    duckOffset: -30,
-    workout: trip % 2 ? "handstand" : "push-ups",
-    exercise: ease((t - 2.35) / .36) * ease((4.85 - t) / .36),
-    celebrate: ease((t - 8.45) / .18) * ease((10 - t) / .18),
-    autoFlip: t - 5.7,
+    wave: action === "wave" ? ease(local / .4) * ease((3.3 - local) / .4) : 0,
+    rest: action === "rest" ? hold : 0,
+    climb,
+    height: climb * ease((local - .45) / 1.75) * ease((stop - local - .45) / 1.6),
+    exercise: action === "push-ups" || action === "handstand" ? hold : 0,
   };
 }
 
@@ -74,58 +90,31 @@ function face(c: Ctx, t: number, happy: boolean, inverted: boolean) {
   else line(c, ink, 1.15, [1.7,3.5],[3,4.5],[4.6,3.3]);
 }
 
-export function drawDuck(c: Ctx, f: Frame) {
-  start(c);
-  const step = f.time * 23;
-  const hop = Math.abs(Math.sin(step)) * 2.3;
-  oval(c,"#0c071966",0,48,10,1.8);
-  c.translate(0, 40 - hop);
-  for (const side of [-1,1]) {
-    const x = side * 4 * Math.sin(step);
-    line(c,"#ff843b",2.5,[0,4],[x,7],[x+2,7]);
-  }
-  c.rotate(.11 * Math.sin(step));
-  line(c,"#ffbf18",4,[-4,0],[-9,-3]);
-  oval(c,"#ffc52b",-1,0,8,6);
-  oval(c,"#ffe56e",4,-6,6,6);
-  line(c,"#ff833d",2.8,[9,-5],[12,-5]);
-  oval(c,ink,6,-7,1.2,1.5);
-  oval(c,"#ff9764",3,-4,1.6,1);
-  line(c,"#fff39d",4,[-2,0],[-6,Math.sin(step)*2]);
-  line(c,"#ffe56e",1.6,[3,-10],[1,-13]);
-}
-
 export function drawRunner(c: Ctx, f: Frame, sinceTap: number) {
   start(c);
-  const flipTime = sinceTap < .88 ? sinceTap : f.autoFlip;
-  const flip = clamp(flipTime / .88);
+  const flip = clamp(sinceTap / 1.2);
   const tuck = Math.sin(Math.PI * flip);
-  const training = f.exercise * (1 - ease(tuck * 3));
-  const push = f.workout === "push-ups" ? training : 0;
-  const stand = training - push;
-  const dance = f.celebrate * (1 - tuck);
-  const stride = f.time * tau * 2.25;
+  const normal = 1 - tuck;
+  const push = f.action === "push-ups" ? f.exercise * normal : 0;
+  const stand = f.exercise * normal - push;
+  const rest = f.rest * normal, climb = f.climb * normal;
+  const stride = f.time * tau * (f.walking ? .86 : 1.42);
   const bounce = Math.abs(Math.sin(stride));
-  const rep = (1 - Math.cos((f.t - 2.71) * tau / .89)) / 2;
-  const running = (1 - training - dance) * (1 - tuck);
-  const y = 33 - bounce * (running * 2 + dance * 4) + push * (2 + rep * 6)
-    - 12 * stand - 7 * tuck;
-  const angle = .23 * running + push * (1.23 + .25 * rep) + stand * Math.PI
-    + dance * Math.cos(stride) * .28;
+  const rep = (1 - Math.cos((f.local - .55) * tau / 1.45)) / 2;
+  const moving = normal - push - stand - rest - climb;
+  const step = f.walking ? .57 : 1;
+  const y = 33 - bounce * moving * step * 2 + push * (2 + rep * 6)
+    - 12 * stand - 7 * tuck + 10 * rest;
+  const angle = .21 * moving * step + push * (1.23 + .25 * rep) + stand * Math.PI
+    + rest * (.22 + .075 * Math.sin(f.time * 4)) - climb * .15;
   const shoulder: Point = [10 * Math.sin(angle), -10 * Math.cos(angle)];
-  oval(c, "#09071999", 0, 48, 15 - 6 * tuck, 2);
-  if (running > .65) {
-    line(c,"#bda3ff",1.5,[-32,y-7],[-22,y-7]);
-    line(c,mint,1.6,[-27,y-2],[-16,y-2]);
-    line(c,"#ffde97",1,[-36,y-2],[-32,y-2]);
-  }
-  if (dance > .1) {
-    for (let i=0;i<12;i++) {
-      const a = i * 2.4;
-      const x = Math.cos(a) * (23 + i);
-      const top = 6 + (i * 7 + 28 * (f.t - 8.45)) % 34;
-      line(c,[mint,"#ff9965","#ffc267","#c8a0ff"][i%4],2,[x,top],[x+2*Math.sin(a),top+2]);
-    }
+  if (climb < .2) oval(c, "#09071999", 0, 48, 15 - 6 * tuck, 2);
+  if (rest > .65) {
+    c.fillStyle = "#d3c4ff";
+    c.font = "bold 18px sans-serif";
+    c.fillText("z", 17, 21 - rep * 4);
+    c.font = "bold 22px sans-serif";
+    c.fillText("Z", 29, 16 - rep * 3);
   }
   c.translate(0,y);
   // Pull the whole pose in around the hips to clear both edges mid-flip.
@@ -135,25 +124,27 @@ export function drawRunner(c: Ctx, f: Frame, sinceTap: number) {
   // Joint locations are relative to the hip. The palms and toes use the
   // ground height during push-ups so they stay planted as the elbows flex.
   function limb(side: number) {
-    const swing = Math.sin(stride) * side;
-    const lift = Math.max(0,-Math.cos(stride) * side);
-    const joint = (base: number, press: number, balance: number, cheer: number, curl: number) =>
-      base * running + press * push + balance * stand + cheer * dance + curl * tuck;
+    const swing = Math.sin(stride) * side * step;
+    const lift = Math.max(0,-Math.cos(stride) * side) * step;
+    const reach = Math.sin(f.local * 7) * side;
+    const wave = side === 1 ? f.wave : 0;
+    const joint = (base: number, press: number, balance: number, sit: number, grip: number, curl: number) =>
+      base * moving + press * push + balance * stand + sit * rest + grip * climb + curl * tuck;
     const knee: Point = [
-      joint(3 + swing*6,-8,side*(3+rep*4),side*6,7),
-      joint(6 - 4*Math.max(swing,0), (47-y)*.5,-7,7,-2),
+      joint(3 + swing*6,-8,side*(3+rep*4),7+side*2,6+reach*3,7),
+      joint(6 - 4*Math.max(swing,0), (47-y)*.5,-7,-4+side*3,4-reach*4,-2),
     ];
     const ankle: Point = [
-      joint(swing*10 - lift*6,-15,side*(4+rep*8),side*7,-1),
-      joint(14 - 6*lift - 3*bounce,14 + push*(33-y),-15+rep*4,14,4),
+      joint(swing*10 - lift*6,-15,side*(4+rep*8),13+side*3,5+reach*3,-1),
+      joint(14 - 6*lift - 3*bounce*step,47-y,-15+rep*4,4,10-reach*4,4),
     ];
     const elbow: Point = [
-      joint(2-7*swing, 4+2*side, side*11, side*9,8),
-      joint(-4,-1 + (47-y)*.35,17,-12,-5),
+      joint(mix(2-7*swing,13,wave),4+2*side,side*11,side*6,5+reach*3,8),
+      joint(mix(-4,-12,wave),-1 + (47-y)*.35,17,-4,-10+reach*4,-5),
     ];
     const hand: Point = [
-      joint(5-8*swing, 10+3*side,side*13,side*13,6),
-      joint(-7-swing*5,15+push*(33-y),27,-17+4*side*Math.sin(stride),0),
+      joint(mix(5-8*swing,16+4*Math.sin(f.time*12),wave),10+3*side,side*13,side*9,10,6),
+      joint(mix(-7-swing*5,-21,wave),48-y,27,side > 0 ? -4 : 3,-12+reach*6,0),
     ];
     const far = side < 0;
     line(c,far ? "#6943b1" : plum,5.7,[side*1.4,0],knee,ankle);
@@ -171,6 +162,6 @@ export function drawRunner(c: Ctx, f: Frame, sinceTap: number) {
   limb(1);
   c.rotate(angle);
   c.translate(0,-17 + 1.8*stand + 2*tuck);
-  c.rotate(-.2 * running - .48 * push);
-  face(c,f.time,dance > .3,tuck > .3 || stand > .6);
+  c.rotate(-.2 * moving * step - .48 * push + rest * .2);
+  face(c,f.time,f.wave > .2 || rest > .4,tuck > .3 || stand > .6 || rest > .5);
 }

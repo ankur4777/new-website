@@ -2,37 +2,39 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { raceFrame } from "../components/studio/race-animation.ts";
 
-test("race turns at both flags without teleporting either character", () => {
-  for (const time of [10,20]) {
-    const before = raceFrame(time - .001), after = raceFrame(time);
-    assert.equal(before.position, after.position);
-    assert.equal(before.duckPosition, after.duckPosition);
-    assert.equal(before.duckOffset, after.duckOffset);
-    assert.equal(before.direction, -after.direction);
-    assert.equal(after.position, time === 10 ? 1 : 0);
+test("the athlete walks and waves, then jogs back and takes a seated break", () => {
+  const hello = raceFrame(6, .5);
+  assert.equal(hello.wave, 1);
+  assert.ok(hello.walking);
+  assert.ok(hello.position < raceFrame(7,.5).position);
+  assert.equal(raceFrame(23,.5).position, 1);
+  const tired = raceFrame(34,.5);
+  assert.equal(tired.rest, 1);
+  assert.equal(tired.position, raceFrame(35,.5).position);
+  assert.equal(raceFrame(42,.5).position, 0);
+});
+
+test("the climb stays at the measured menu edge and returns to the ground", () => {
+  for (const edge of [.18,.32,.6,.88]) {
+    const start = 42 + 21*edge;
+    assert.equal(raceFrame(start,edge).height, 0);
+    const top = raceFrame(start+2.5, edge);
+    assert.equal(top.height,1);
+    assert.ok(Math.abs(top.position - edge) < 1e-8);
+    assert.ok(raceFrame(start+5,edge).height < 1e-8);
   }
 });
 
-test("the athlete alternates push-ups and handstands as the duck goes by", () => {
-  for (const t of [3,13]) {
-    const frame = raceFrame(t);
-    assert.equal(frame.workout, t === 3 ? "push-ups" : "handstand");
-    assert.equal(frame.exercise, 1);
-    assert.equal(frame.position, raceFrame(t+1).position);
-    assert.notEqual(frame.duckPosition, raceFrame(t+1).duckPosition);
-    assert.equal(raceFrame(t+3).autoFlip > 0, true);
-    assert.equal(raceFrame(t+6).celebrate, 1);
+test("each trip has one routine with no jumps or sprinting between stops", () => {
+  const routines = new Set();
+  let previous = raceFrame(0,.35);
+  for (let i=1; i<=180*30; i++) {
+    const frame = raceFrame(i/30,.35);
+    routines.add(frame.action);
+    assert.ok(frame.position >= 0 && frame.position <= 1);
+    assert.ok(Math.abs(frame.position - previous.position) <= 1/420 + 1e-8);
+    assert.ok([frame.wave,frame.rest,frame.climb,frame.exercise].filter(x => x > 0).length <= 1);
+    previous = frame;
   }
-});
-
-test("both racers stay inside the lane on small and large screens", () => {
-  for (let i=0; i<=1200; i++) {
-    const f = raceFrame(i/60);
-    for (const width of [320,375,768,1440,2560]) {
-      const x = 54 + (width-108)*f.position;
-      const duck = 54 + (width-108)*f.duckPosition + f.duckOffset;
-      assert.ok(x >= 48 && x <= width-48);
-      assert.ok(duck >= 14 && duck <= width-14);
-    }
-  }
+  assert.deepEqual([...routines], ["wave","rest","climb","jog","push-ups","walk","handstand"]);
 });
